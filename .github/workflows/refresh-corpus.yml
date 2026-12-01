@@ -1,0 +1,41 @@
+name: Refresh Mutual Fund Corpus
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    name: Refresh HDFC scheme index
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Call the protected Railway refresh endpoint
+        env:
+          REFRESH_URL: ${{ secrets.RAILWAY_CORPUS_REFRESH_URL }}
+          REFRESH_SECRET: ${{ secrets.CORPUS_REFRESH_SECRET }}
+        run: |
+          if [ -z "$REFRESH_URL" ] || [ -z "$REFRESH_SECRET" ]; then
+            echo "Missing RAILWAY_CORPUS_REFRESH_URL or CORPUS_REFRESH_SECRET" >&2
+            exit 1
+          fi
+
+          response_file="$(mktemp)"
+          status="$(
+            curl --fail-with-body --silent --show-error \
+              --retry 3 --retry-delay 10 --retry-all-errors \
+              --max-time 300 \
+              -H "Authorization: Bearer ${REFRESH_SECRET}" \
+              -H "Content-Type: application/json" \
+              -X POST "${REFRESH_URL}" \
+              -o "${response_file}" \
+              -w "%{http_code}"
+          )"
+
+          echo "HTTP status: ${status}"
+          cat "${response_file}"
