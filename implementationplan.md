@@ -24,7 +24,7 @@ Build and deploy a facts-only Retrieval-Augmented Generation assistant for five 
 - The backend is protected with HTTPS and secret environment variables.
 - No user personal or financial identifiers are collected.
 
-Before coding, verify that Gemini 3.5 Flash is available through the supplied Gemini API base URL and SDK. Preserve a provider-neutral interface so model configuration can be corrected without changing the RAG pipeline.
+Before coding, verify that the configured Gemini model is available through `https://generativelanguage.googleapis.com` and the selected SDK/API version. Preserve a provider-neutral interface so model configuration can be corrected without changing the RAG pipeline.
 
 ## 3. Repository Setup
 
@@ -89,7 +89,7 @@ Configure local and deployed values:
 ```text
 GEMINI_API_KEY
 GEMINI_MODEL=gemini-3.5-flash
-GEMINI_BASE_URL=https://googleapis.com
+GEMINI_BASE_URL=https://generativelanguage.googleapis.com
 CORPUS_REFRESH_SECRET
 ALLOWED_ORIGINS
 ACTIVE_INDEX_PATH=/data/index
@@ -179,21 +179,73 @@ PDF parsing must handle tables for expense ratios and exit-load information with
 
 ### Step 8: Chunk the documents
 
-Use approximately 400–700 characters per chunk with 50-character overlap.
+Build a structure-aware chunker for the small but semi-structured HDFC, AMFI, and SEBI corpus. Chunk each document independently; never combine schemes, documents, or unrelated sections in one chunk.
 
-Do not split URLs or table records where avoidable. Attach:
+#### 8.1 Preserve source structure before splitting
 
-- Scheme ID
-- Scheme canonical name
-- Document title
-- Document type
-- Source URL
-- Publication or effective date
-- Extraction date
-- Section heading
-- Chunk sequence
+Convert each extracted document into an ordered sequence of typed blocks before chunking:
 
-Discard duplicate chunks using a content checksum.
+- Document title and document type.
+- Page number and section/subsection headings.
+- Paragraphs and sentence boundaries.
+- Lists, keeping a lead-in sentence with its associated bullets.
+- Tables as a caption, column headers, complete rows, and applicable footnotes.
+
+Remove repeated navigation, headers/footers, and boilerplate only when confidently identified. Keep meaningful qualifications such as “Direct Plan”, “Regular Plan”, “Growth”, “IDCW”, investor category, effective date, and footnotes attached to the fact they qualify. Do not repair, infer, calculate, or silently normalize source values during extraction.
+
+#### 8.2 Apply bounded, semantic chunk sizing
+
+- Target **400–700 characters of source content** per chunk, with a **50-character overlap** between adjacent prose chunks where a natural boundary permits, as specified by the architecture. Measure the complete embedding input, including its context prefix, against the model's tokenizer limit.
+- Prefer boundaries in this order: section/subsection, paragraph, sentence, then phrase. Never split a sentence simply to hit the target if a nearby natural boundary is available.
+- Treat 400–700 characters as a target, not a reason to break a semantic unit. Keep a short complete definition, list item, or table row intact even if it is smaller; an atomic record may exceed 700 characters, but never exceed the embedding model's actual tokenizer/input limit.
+- Enforce the embedding model's actual tokenizer/input limit in addition to the character target. Split long prose at sentence boundaries and apply the 50-character overlap without crossing a section boundary. If a single sentence exceeds the limit, split at a clause/phrase boundary. If a table row exceeds the limit, split only at a safe cell boundary while repeating the relevant headers and row key; flag it if the relationship cannot be preserved.
+- Do not carry overlap across documents, sections, table boundaries, or scheme boundaries. Keep overlap on a natural boundary without cutting a word. For tables, repeat the caption and column headers with each row group instead of applying prose overlap.
+- Group adjacent short paragraphs or table rows only when they share the same heading and applicability. Aim for 400–700 characters per group where possible.
+
+#### 8.3 Preserve table facts as retrievable units
+
+Represent table content so a retrieved chunk is understandable without neighboring chunks:
+
+- Repeat the table caption, column names, units, and relevant plan/option qualifiers in each row group.
+- Keep each complete row and its footnote markers together. Keep footnote text with the relevant row group, or in a separate chunk that explicitly identifies the table and marker.
+- Preserve the source's labels and number formatting. Do not calculate derived values or merge values from different dates, plans, or schemes.
+- If extraction cannot reliably associate cells with headers, flag the table for review and do not index ambiguous numeric facts as answerable evidence.
+
+For example, a row should retain its source heading and labels, such as `Exit load | Investor category | Charge | Applicable period`, rather than embedding a detached value like `1%`.
+
+#### 8.4 Attach metadata, stable IDs, and deduplication
+
+Store metadata separately from chunk text and include a concise context prefix in the text sent to the embedding model:
+
+```text
+Scheme: <canonical scheme or shared educational scope>
+Document: <title> | Type: <factsheet/SID/KIM/AMFI/SEBI>
+Section: <heading path> | Effective/published: <date or unknown>
+Content: <faithful extracted text>
+```
+
+Attach to every chunk:
+
+- One scheme ID, or an explicit shared/educational scope.
+- Canonical scheme name when applicable.
+- Document ID, title, type, and source URL.
+- Publication/effective date and extraction date.
+- Section heading path, page number when available, and chunk sequence.
+- Content checksum and index version.
+
+Derive stable document and chunk IDs from the canonical source URL, document checksum, section/page location, and normalized content. Deduplicate only exact normalized duplicates; do not merge similar text if its source date, scheme, plan, option, or applicability differs. When the fetched checksum is unchanged, reuse the existing extraction, chunks, and embeddings rather than rewriting them.
+
+#### 8.5 Validate chunk quality before embedding
+
+Reject or flag chunks that:
+
+- Are empty, boilerplate-only, or missing required source metadata.
+- Mix facts from different schemes, documents, sections, or effective dates.
+- Contain a table value without its row labels, headers, units, or qualifiers.
+- Exceed the embedding model's token limit after safe splitting.
+- Lose source/page/section traceability.
+
+Record counts for extracted blocks, accepted chunks, duplicate chunks, rejected chunks, and oversized atomic chunks in the refresh report. Add deterministic fixtures for prose overlap, section boundaries, lists, multi-page tables, footnotes, and malformed tables. Verify that every chunk can be traced to exactly one source document and URL before it is embedded.
 
 ### Step 9: Generate embeddings
 
@@ -223,26 +275,25 @@ Store:
 - Document checksums
 - Refresh timestamp
 
-Use one of these lightweight approaches:
+Use this lightweight layout:
 
-- SQLite plus NumPy-style in-memory embeddings for the small corpus.
-- SQLite FTS5 plus disk-backed vector search.
-- SQLite metadata with serialized binary vectors.
+- SQLite as the source of truth for chunk text and metadata, using FTS5 for lexical search.
+- Store normalized embeddings as compact binary vectors alongside chunk IDs; use exact cosine similarity over the small five-scheme corpus.
+- Keep each versioned index under `/data`; build a candidate in temporary storage and promote it atomically only after validation.
 
-Do not introduce a memory-heavy standalone vector database unless benchmarked as necessary.
+Do not introduce a memory-heavy standalone vector database. Keep the active version, document checksums, refresh timestamp, and stale/failed-source state discoverable through `GET /health/corpus`, without exposing raw source text or secrets.
 
 ### Step 11: Rebuild atomically
 
 During refresh:
 
 1. Acquire an async refresh lock.
-2. Build the new index in a temporary directory.
-3. Validate document counts and source domains.
-4. Validate every chunk's required metadata.
-5. Run search smoke tests.
-6. Atomically promote the temporary index to the active path.
-7. Update the active index version.
-8. Return the refresh report.
+2. Load approved scheme/source metadata and fetch only allowlisted HDFC, AMFI, and SEBI URLs; validate final redirect hosts.
+3. Reuse unchanged documents by checksum. If an individual source is unavailable, report it and retain its last known-good content with stale status rather than deleting it or replacing it with partial content.
+4. Build a candidate index in temporary storage, including embeddings, metadata, source status, and index version.
+5. Validate source domains, required metadata, scheme coverage, chunk integrity, and retrieval smoke tests.
+6. Atomically promote the candidate only after all required checks pass; otherwise leave the active index unchanged.
+7. Return counts for checked/changed documents and indexed chunks, index version, and source failures.
 
 If validation fails:
 
@@ -250,6 +301,7 @@ If validation fails:
 - Log the failing document or validation.
 - Return a non-success refresh status.
 - Do not silently replace good evidence with partial content.
+- Expose stale-source status to health checks and make query handling refuse facts that cannot be safely re-verified.
 
 Use `POST /internal/corpus/refresh` for this operation.
 
@@ -303,29 +355,28 @@ Classify questions into:
 
 Advisory and comparison questions must terminate in refusal handling before retrieval or generation.
 
-Performance questions must provide an official HDFC factsheet link only.
+Performance questions must terminate before retrieval/generation and return the named scheme's official HDFC factsheet link without return figures or calculations. Sensitive or out-of-scope requests must take a safe scoped response path and must not be persisted or logged as raw text.
+
+For factual or educational requests, proceed to scheme resolution. If a scheme-specific question has an ambiguous scheme reference, ask one clarification question and stop; do not guess.
 
 ### Step 15: Retrieve evidence
 
 For factual queries:
 
 1. Generate the query embedding.
-2. Search semantically for the top 8 chunks.
-3. Search lexically for exact terms such as “expense ratio”, “exit load”, “lock-in”, “riskometer”, and “benchmark”.
-4. Filter by scheme ID when identified.
-5. Deduplicate chunks.
-6. Rank by semantic relevance, scheme match, document type, and document freshness.
-7. Select at most five chunks.
-8. Reject chunks whose source domain is not allowlisted.
+2. Run semantic retrieval for the top eight chunks and lexical retrieval for exact facts/terms such as “expense ratio”, “exit load”, “lock-in”, “riskometer”, and “benchmark”.
+3. Filter to the identified scheme when applicable, then merge and deduplicate results.
+4. Rank by scheme match, semantic/keyword relevance, document type, and publication date/freshness.
+5. Select at most five supporting chunks and require every selected source host to pass the allowlist.
 
-Use a minimum confidence threshold. Do not send weak, mismatched evidence to Gemini.
+Use a calibrated minimum confidence threshold. Do not send weak, stale-for-the-request, or mismatched evidence to Gemini. Retrieve against the current question and approved index only; `thread_id` separates UI conversations but prior thread messages are not evidence.
 
 ### Step 16: Handle no evidence
 
 When retrieval is weak or empty:
 
 - Do not generate an answer.
-- Use a transparent fallback.
+- Return the exact verification fallback: `I could not verify that detail in the official HDFC, AMFI, or SEBI sources available to this system.`
 - Include one relevant official educational or scheme source link.
 - Include the update footer.
 
@@ -339,8 +390,8 @@ Create `app/rag/gemini.py` or an equivalent module that:
 
 - Reads `GEMINI_API_KEY`.
 - Uses `GEMINI_MODEL=gemini-3.5-flash`.
-- Uses `GEMINI_BASE_URL=https://googleapis.com`.
-- Sends no request text beyond the question and approved retrieved context.
+- Uses `GEMINI_BASE_URL=https://generativelanguage.googleapis.com`.
+- Sends only the current question and approved retrieved chunks as evidence; never include prior chat messages as factual context.
 - Uses a small token limit.
 - Uses low temperature, for example `0.1`.
 - Implements bounded retries and timeout handling.
@@ -357,7 +408,7 @@ The system prompt must require:
 - No performance calculations or comparisons.
 - No extrapolation or inference.
 - Maximum three sentences.
-- Exactly one citation link.
+- Exactly one markdown citation link to an allowlisted source.
 - The exact footer `Last updated from sources: <date>`.
 
 The user prompt should include only the normalized question and labeled evidence chunks with source metadata.
@@ -372,7 +423,7 @@ Refusals must:
 - Include exactly one citation.
 - Include the update footer.
 
-Do not call Gemini for known advisory or comparison patterns when deterministic policy text is sufficient.
+Handle known advisory and comparison patterns before retrieval, with deterministic refusal text and one official AMFI/SEBI educational citation. Do not call Gemini on these policy routes.
 
 ### Step 20: Implement performance handling
 
@@ -380,16 +431,15 @@ For performance queries:
 
 - Do not retrieve return values.
 - Do not calculate CAGR or relative performance.
-- Return the official factsheet link for the named scheme.
-- Include the update footer.
+- Return the official HDFC factsheet link for the named scheme, with one citation and the required update footer.
 
 ## 9. Response Validation
 
 ### Step 21: Validate all responses
 
-Before returning a generated answer:
+Before returning any answer, including deterministic refusal, clarification, factsheet, and fallback paths:
 
-- Count sentences and enforce a maximum of three.
+- Count answer sentences and enforce a maximum of three, excluding the exact update footer.
 - Require exactly one HTTP(S) markdown citation.
 - Verify the citation host against the source allowlist.
 - Require the exact update footer.
@@ -397,7 +447,7 @@ Before returning a generated answer:
 - Reject recommendation language.
 - Reject guaranteed, projected, or predicted return claims.
 - Reject unknown values presented as numeric facts.
-- Require every generated fact to correspond to retrieved evidence.
+- Require every factual claim in a generated answer to correspond to the retrieved evidence. Clarification questions must not invent a fact; policy responses must use their configured official citations.
 
 Use structured metadata separately from the rendered answer.
 
@@ -432,6 +482,8 @@ If browser thread history is persisted:
 - Add a delete-all action.
 - Add a retention period.
 - Label the storage behavior clearly.
+
+For the initial implementation, keep message history in browser memory and send only the current question and `thread_id` to FastAPI. Do not send prior thread messages as retrieval context or persist them on the backend.
 
 ### Step 24: Harden the backend
 
@@ -644,8 +696,11 @@ Test:
 - Scheme alias normalization
 - Source allowlist validation
 - Redirect validation
-- Chunk metadata
-- Sentence count
+- Chunk metadata and single-source traceability
+- Chunk target sizing, prose overlap, and tokenizer-limit enforcement
+- Section boundaries, complete list items, and table row/header/footnote preservation
+- Duplicate detection without merging facts across dates, plans, options, or schemes
+- Sentence count (three answer sentences maximum, excluding the update footer)
 - Exactly one citation
 - Update footer
 - No prohibited advice language
@@ -669,6 +724,9 @@ For each fixture:
 - Assert the correct scheme is identified.
 - Assert retrieved evidence is from an allowed domain.
 - Assert the relevant fact is in retrieved chunks.
+- Assert facts from a different scheme, plan, option, or effective date do not satisfy the query.
+- Assert table results retain their caption/headers, units, row labels, and applicable footnotes.
+- Assert stale evidence for a known changed/unavailable fact routes to the safe fallback.
 
 ### Step 39: Add integration tests
 
@@ -677,11 +735,12 @@ Test:
 - Refresh authentication
 - Refresh lock behavior
 - Atomic index promotion
+- Failed validation leaves the active index unchanged; unavailable sources are reported and last-known-good documents are marked stale
 - Gemini request creation
 - Gemini timeout fallback
 - Chat response validation
 - Stale-index behavior
-- Thread isolation
+- Thread isolation and confirmation that only the current question plus thread ID reaches FastAPI
 
 Mock Gemini and network calls by default. Use live Gemini validation only in dedicated deployment smoke tests.
 
