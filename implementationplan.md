@@ -33,7 +33,7 @@ Deliver the work in the following order. A phase is complete only when its exit 
 | Phase | Outcome and principal work | Depends on | Exit gate |
 |---|---|---|---|
 | 1. Scope, repository, and service contract | Confirm supported questions, sources, schemes, model/API availability, environment configuration, repository layout, FastAPI routes, request/response models, and security/privacy baseline. Detailed work: Sections 3–4 and 10. | None | A reviewed source/scheme manifest and API contract exist; secrets are environment-only; health and chat models are defined; unsupported/advisory/performance behavior is agreed. |
-| 2. Corpus acquisition and content engineering | Fetch only allowlisted sources; extract HTML/PDF with traceable structure; implement semantic chunking, table preservation, metadata, deduplication, and chunk-quality fixtures. Detailed work: Section 5, Steps 6–8. | Phase 1 | Representative official fixtures produce complete, attributable chunks; malformed or ambiguous table facts are excluded; chunk sizing/overlap/token-limit tests pass. |
+| 2. Corpus acquisition and content engineering | Fetch only allowlisted sources; extract HTML/PDF with traceable structure; inspect and approve extracted data before chunking; implement semantic chunking, table preservation, metadata, deduplication, and chunk-quality fixtures. Detailed work: Section 5, Steps 6–8. | Phase 1 | Representative official fixtures pass provenance, extraction, structure, and table-quality checks before chunking; malformed or ambiguous table facts are excluded; chunk sizing/overlap/token-limit tests pass. |
 | 3. Embeddings, index, and refresh lifecycle | Generate compact ONNX embeddings; build SQLite/FTS5 and exact vector search, candidate-index validation, atomic promotion, stale-source reporting, and corpus health. Detailed work: Section 5, Step 9 and Section 6, Steps 10–12. | Phase 2 | A clean candidate index passes integrity/coverage/search checks and promotes atomically; forced failure preserves the active index; stale sources are visible to health and retrieval. |
 | 4. Policy routing and grounded answer pipeline | Normalize and classify each current question; route refusals, performance, sensitive/out-of-scope, and clarification paths; implement hybrid retrieval, Gemini grounding, fallback, citation/format validation. Detailed work: Sections 7–9, Steps 13–22. | Phases 1 and 3 | Fixed tests prove policy exits happen before retrieval where required; factual answers use only current-question evidence; every response mode passes citation/footer/sentence validation or returns a safe explicit error/fallback. |
 | 5. Browser experience and API proxy | Build independent multi-thread UI state, disclaimer, loading/error/stale states, safe citation rendering, and server-side proxy; keep thread messages in browser memory and send only the current question plus thread ID. Detailed work: Section 11, Steps 25–28; privacy constraints in Section 10. | Phase 1; chat response contract from Phase 4 | Browser smoke tests show thread isolation, safe link rendering, visible disclaimer, working proxy, and no exposed backend/provider secrets or server-side chat history. |
@@ -200,6 +200,31 @@ For each document:
 - Reject empty or corrupted content.
 
 PDF parsing must handle tables for expense ratios and exit-load information without losing values.
+
+### Step 7.1: Inspect extracted data before chunking
+
+Treat pre-chunk inspection as a required quality gate, not as optional spot-checking. Inspect each changed or newly fetched document after extraction and before it enters the chunker. Reuse an approved extraction only when its source checksum is unchanged.
+
+For each document, produce a compact inspection report containing:
+
+- Canonical source URL, final redirected URL/host, source allowlist result, document checksum, title, type, and detected scheme or shared educational scope.
+- HTTP/fetch status, content type, PDF page count where applicable, extracted page/block counts, total extracted text length, empty-page count, and extraction warnings.
+- Detected headings and their order, paragraph/list/table counts, publication/effective dates, and page/section provenance.
+- Duplicate/repeated boilerplate indicators, replacement-character or encoding issues, suspiciously repeated text, OCR noise, and unusually sparse pages.
+- Tables with captions, headers, row counts, units, footnotes, and any cells/rows whose extraction or header association is uncertain.
+
+Run automated checks before approval:
+
+1. Confirm the final URL remains on an approved official host and the extracted document identity matches the configured source.
+2. Reject corrupt, empty, login-gated, or unexpectedly short documents; flag a large discrepancy between page count and extracted content for review.
+3. Check that page order and heading hierarchy are plausible, text is readable, and critical scheme/date/plan/option labels have not been lost.
+4. Detect repeated headers/footers and boilerplate without removing meaningful warnings, definitions, or legal qualifiers.
+5. Check every answer-relevant table for aligned headers and rows, units, date/applicability labels, and footnote references.
+6. Compare extracted text against the source rendering for every new or changed factsheet/SID/KIM table that contains answerable numeric facts. Mark ambiguous values as unapproved rather than guessing or silently repairing them.
+
+Keep the inspection artifact internal to the refresh/index build; do not expose raw documents through health endpoints or log full extracted content. Store structured warnings and review status with the document record. Documents with failed provenance, extraction integrity, or unresolved answer-critical table issues must be quarantined from indexing. The refresh may continue with other valid sources, but the incomplete/ambiguous document must remain visible as failed or stale and must not be used to answer affected facts.
+
+Only documents that pass inspection proceed to chunk construction in Step 8. Add fixture tests for extraction anomalies (empty pages, repeated headers, malformed table columns, missing footnotes, and wrong document dates) and assert that they are flagged or quarantined before any chunks are emitted.
 
 ### Step 8: Chunk the documents
 
