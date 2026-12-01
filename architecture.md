@@ -22,47 +22,130 @@ The product has three main components:
 
 ## 3. Reference Architecture
 
-```text
-HDFC / AMFI / SEBI official pages
-          |
-          v
-GitHub Actions daily refresh
-          |
-          v
-POST /internal/corpus/refresh
-          |
-          v
-FastAPI ingestion worker
-          |
-          +--> content and metadata validation
-          +--> HTML/PDF extraction
-          +--> cleaning and chunking
-          +--> embedding generation
-          +--> versioned disk index
-          |
-          v
-Railway persistent disk or external object storage
+```mermaid
+flowchart LR
+  subgraph Sources["Approved evidence sources"]
+    HDFC["HDFC AMC pages and documents"]
+    AMFI["AMFI pages and documents"]
+    SEBI["SEBI pages and documents"]
+  end
 
-User browser
-  |
-  v
-Vercel Next.js UI
-  |
-  | POST /api/chat
-  v
-FastAPI on Railway
-  |
-  +--> query classification
-  +--> vector/keyword retrieval
-  +--> source allowlist check
-  +--> grounded Gemini request
-  +--> citation and format validation
-  |
-  v
-Gemini 3.5 Flash
+  subgraph Refresh["Scheduled corpus refresh"]
+    GHA["GitHub Actions daily workflow"]
+    RefreshAPI["POST /internal/corpus/refresh<br/>Bearer-authenticated"]
+    Ingest["FastAPI ingestion worker"]
+  end
+
+  subgraph Backend["FastAPI service on Railway"]
+    ChatAPI["POST /api/chat"]
+    Policy["Query classification and policy routing"]
+    Retrieval["Hybrid retrieval and evidence validation"]
+    Generate["Grounded Gemini request"]
+    OutputCheck["Citation, grounding, and format validation"]
+  end
+
+  subgraph Storage["Railway persistent storage"]
+    ActiveIndex["Active versioned index<br/>chunks, metadata, embeddings"]
+    SearchIndex["SQLite metadata and FTS5<br/>vector search"]
+  end
+
+  subgraph Client["User-facing application"]
+    Browser["User browser"]
+    WebUI["Vercel Next.js UI"]
+    Proxy["Next.js server-side API proxy"]
+  end
+
+  Gemini["Gemini API"]
+
+  GHA --> RefreshAPI --> Ingest
+  HDFC --> Ingest
+  AMFI --> Ingest
+  SEBI --> Ingest
+  Ingest -->|"validated atomic promotion"| ActiveIndex
+  ActiveIndex --- SearchIndex
+  Browser --> WebUI --> Proxy --> ChatAPI --> Policy
+  Policy --> Retrieval
+  Retrieval <--> SearchIndex
+  Retrieval --> Generate --> Gemini
+  Gemini --> OutputCheck
+  OutputCheck --> Proxy --> WebUI --> Browser
 ```
 
 The Vercel application should communicate with FastAPI through a server-side API route or approved CORS configuration. The browser must never receive the Gemini API key or other backend secrets.
+
+### 3.1 Corpus Refresh Flow
+
+The scheduled refresh builds a candidate index separately from the active index. The active index changes only after the candidate passes integrity and source-host validation; a failed refresh reports an error and leaves the prior index available for chat requests.
+
+```mermaid
+flowchart TD
+  Start["Daily schedule or manual workflow_dispatch"] --> Call["GitHub Actions calls refresh endpoint<br/>using URL and bearer secret from Actions secrets"]
+  Call --> Auth{"Bearer secret valid?"}
+  Auth -->|"No"| Reject["Reject refresh request"]
+  Auth -->|"Yes"| Lock{"Refresh already running?"}
+  Lock -->|"Yes"| Busy["Return busy / avoid concurrent rebuild"]
+  Lock -->|"No"| Load["Load approved schemes and source URLs"]
+
+  Fetch["Fetch sources; reject unapproved redirects<br/>and record unavailable sources"] --> Usable{"Any usable sources remain?"}
+  Usable -->|"No"| KeepOld["Keep current index active;<br/>report refresh failure"]
+  Usable -->|"Yes"| Extract["Extract valid HTML/PDF content and tables"]
+  Extract --> Content{"Extracted content valid and non-empty?"}
+  Content -->|"No"| KeepOld
+  Content -->|"Yes"| Clean["Clean, deduplicate, and chunk text"]
+  Clean --> Metadata["Attach scheme, document, date,<br/>section, and source URL metadata"]
+  Metadata --> Embed["Generate chunk embeddings"]
+  Embed --> Candidate["Write candidate version to temporary storage"]
+  Candidate --> Validate{"Integrity, metadata, coverage,<br/>and allowlist checks pass?"}
+  Validate -->|"No"| KeepOld["Keep current index active;<br/>report refresh failure"]
+  Validate -->|"Yes"| Promote["Atomically promote candidate index"]
+  Promote --> Report["Return refresh report and index version"]
+```
+
+### 3.2 User Question and Answer Flow
+
+The API classifies the request before retrieval. Known advice, comparison, and performance requests follow deterministic policy routes; only supported factual or educational questions proceed to evidence retrieval and generation.
+
+```mermaid
+flowchart TD
+  User["User asks a question"] --> UI["Next.js UI sends thread_id and question"]
+  UI --> Proxy["Server-side proxy forwards request"]
+  Proxy --> API["FastAPI POST /api/chat"]
+  API --> Classify{"Classify request"}
+
+  Classify -->|"Advisory or comparison"| Refuse["Return policy refusal<br/>with one educational citation and update footer"]
+  Classify -->|"Performance"| Factsheet["Return official scheme factsheet link;<br/>do not calculate or compare returns"]
+  Classify -->|"Sensitive or out of scope"| SafeRoute["Return safe, scoped response<br/>without retaining sensitive text"]
+  Classify -->|"Factual or educational"| Scheme["Normalize aliases and identify scheme"]
+
+  Scheme --> Ambiguous{"Scheme reference ambiguous?"}
+  Ambiguous -->|"Yes"| Clarify["Ask one clarification question"]
+  Ambiguous -->|"No"| Embed["Create query embedding"]
+  Embed --> SemSearch["Semantic search: top 8 chunks"]
+  Embed --> LexSearch["Keyword search: exact terms"]
+  SemSearch --> Merge["Merge, deduplicate, and rank results"]
+  LexSearch --> Merge
+  Merge --> Select["Apply scheme/document/date ranking;<br/>select at most 5 chunks"]
+  Select --> Evidence{"Evidence sufficiently relevant<br/>and from allowed hosts?"}
+  Evidence -->|"No"| Fallback["Return verification fallback<br/>with one official citation and update footer"]
+  Evidence -->|"Yes"| Prompt["Build constrained prompt<br/>from question and retrieved chunks only"]
+  Prompt --> Gemini["Call Gemini with bounded timeout and output"]
+  Gemini --> ModelOK{"Generation succeeded?"}
+  ModelOK -->|"No"| Fallback
+  ModelOK -->|"Yes"| Validate["Validate grounding, refusal language,<br/>sentence limit, citation, and exact footer"]
+  Validate --> Valid{"Response passes all checks?"}
+  Valid -->|"No"| Fallback
+  Valid -->|"Yes"| Answer["Return grounded answer and source metadata"]
+
+  Refuse --> Return["Return response to UI"]
+  Factsheet --> Return
+  SafeRoute --> Return
+  Clarify --> Return
+  Fallback --> Return
+  Answer --> Return
+  Return --> Render["Render answer, source, and update date"]
+```
+
+The retrieval and generation path must not use prior thread messages as factual evidence: each request is grounded in its current question and the active approved index. Thread IDs support UI conversation separation, not server-side storage of sensitive chat content.
 
 ## 4. Selected Schemes
 
