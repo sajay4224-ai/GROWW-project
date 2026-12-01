@@ -26,7 +26,31 @@ Build and deploy a facts-only Retrieval-Augmented Generation assistant for five 
 
 Before coding, verify that the configured Gemini model is available through `https://generativelanguage.googleapis.com` and the selected SDK/API version. Preserve a provider-neutral interface so model configuration can be corrected without changing the RAG pipeline.
 
-## 3. Repository Setup
+### Phase-wise delivery plan
+
+Deliver the work in the following order. A phase is complete only when its exit gate passes; later phases may build on its documented outputs but must not bypass a failed safety, evidence, or quality gate. There are no calendar estimates here because team size and availability are not specified.
+
+| Phase | Outcome and principal work | Depends on | Exit gate |
+|---|---|---|---|
+| 1. Scope, repository, and service contract | Confirm supported questions, sources, schemes, model/API availability, environment configuration, repository layout, FastAPI routes, request/response models, and security/privacy baseline. Detailed work: Sections 3–4 and 10. | None | A reviewed source/scheme manifest and API contract exist; secrets are environment-only; health and chat models are defined; unsupported/advisory/performance behavior is agreed. |
+| 2. Corpus acquisition and content engineering | Fetch only allowlisted sources; extract HTML/PDF with traceable structure; implement semantic chunking, table preservation, metadata, deduplication, and chunk-quality fixtures. Detailed work: Section 5, Steps 6–8. | Phase 1 | Representative official fixtures produce complete, attributable chunks; malformed or ambiguous table facts are excluded; chunk sizing/overlap/token-limit tests pass. |
+| 3. Embeddings, index, and refresh lifecycle | Generate compact ONNX embeddings; build SQLite/FTS5 and exact vector search, candidate-index validation, atomic promotion, stale-source reporting, and corpus health. Detailed work: Section 5, Step 9 and Section 6, Steps 10–12. | Phase 2 | A clean candidate index passes integrity/coverage/search checks and promotes atomically; forced failure preserves the active index; stale sources are visible to health and retrieval. |
+| 4. Policy routing and grounded answer pipeline | Normalize and classify each current question; route refusals, performance, sensitive/out-of-scope, and clarification paths; implement hybrid retrieval, Gemini grounding, fallback, citation/format validation. Detailed work: Sections 7–9, Steps 13–22. | Phases 1 and 3 | Fixed tests prove policy exits happen before retrieval where required; factual answers use only current-question evidence; every response mode passes citation/footer/sentence validation or returns a safe explicit error/fallback. |
+| 5. Browser experience and API proxy | Build independent multi-thread UI state, disclaimer, loading/error/stale states, safe citation rendering, and server-side proxy; keep thread messages in browser memory and send only the current question plus thread ID. Detailed work: Section 11, Steps 25–28; privacy constraints in Section 10. | Phase 1; chat response contract from Phase 4 | Browser smoke tests show thread isolation, safe link rendering, visible disclaimer, working proxy, and no exposed backend/provider secrets or server-side chat history. |
+| 6. Scheduled refresh and deployment foundations | Automate and test daily/manual refresh in staging through GitHub Actions; deploy FastAPI with persistent storage to Railway and Next.js to Vercel preview/staging; configure secrets, health checks, CORS/proxy, resource limits, and observability. Enable the production schedule only during Phase 8 rollout. Detailed work: Sections 12–14, Steps 29–36. | Phases 3–5 | Manual refresh and staging workflow report HTTP/result status; staging health endpoints work; smoke query is grounded; service meets memory target and frontend secrets remain server-side. |
+| 7. Integrated verification and acceptance | Run unit, retrieval, integration, and browser tests; verify all five schemes, policy cases, response format, freshness, refresh rollback, and resource constraints. Detailed work: Section 15 and Sections 17–18. | Phases 1–6 | The acceptance matrix passes with fixture-backed evidence; no blocking quality/security failures remain; any live-source or model limitations are documented rather than hidden. |
+| 8. Operations handoff and production rollout | Complete setup/operations documentation, promote the accepted staging build in a controlled order, trigger a manual corpus refresh, monitor freshness/failures, and record known limitations. Detailed work: Section 16 and Section 17 rollout checklist. | Phase 7 | README and runbook reflect deployed behavior; production deployment passes health, refresh, API, and browser smoke checks; monitoring ownership and failure response are clear. |
+
+#### Cross-phase dependency gates
+
+1. Do not embed or index content until its final URL and source host pass the allowlist check.
+2. Do not promote an index until chunk metadata, scheme coverage, source integrity, and retrieval smoke tests pass.
+3. Do not call Gemini for advisory/comparison or performance routes, ambiguous scheme questions, or insufficient evidence.
+4. Do not expose a generated response until grounding, allowed citation, sentence limit, and exact update-footer validation pass.
+5. Do not launch the frontend against production until the backend contract and server-side proxy have passed smoke tests.
+6. Do not declare production ready until the refresh failure path is proven to preserve the last valid index and stale facts are handled safely.
+
+## 3. Phase 1 — Repository Setup
 
 ### Step 1: Create the workspace structure
 
@@ -99,7 +123,7 @@ LOG_LEVEL=INFO
 
 Use distinct preview and production Vercel environment settings.
 
-## 4. Backend Foundation
+## 4. Phase 1 — Backend Foundation
 
 ### Step 4: Create the FastAPI application
 
@@ -139,7 +163,7 @@ The chat response should include:
 - One source URL
 - Last-updated date
 
-## 5. Corpus and Source Ingestion
+## 5. Phase 2 — Corpus and Source Ingestion
 
 ### Step 6: Build source discovery
 
@@ -261,7 +285,7 @@ Recommended approach:
 
 For local development, allow a provider dependency to be optional. The deployed image must meet the 512 MB Railway memory limit. Benchmark model startup and a few sequential questions before production deployment.
 
-## 6. Index Storage and Atomic Refresh
+## 6. Phase 3 — Index Storage and Atomic Refresh
 
 ### Step 10: Build the disk index
 
@@ -318,7 +342,7 @@ Expose `GET /health/corpus` with:
 
 Do not expose secret values or raw internal document text.
 
-## 7. Retrieval Implementation
+## 7. Phase 4 — Retrieval Implementation
 
 ### Step 13: Normalize user questions
 
@@ -382,7 +406,7 @@ When retrieval is weak or empty:
 
 When a scheme-specific fact is unavailable, do not infer a value from a similar scheme.
 
-## 8. Gemini Integration
+## 8. Phase 4 — Gemini Integration
 
 ### Step 17: Build the Gemini client
 
@@ -433,7 +457,7 @@ For performance queries:
 - Do not calculate CAGR or relative performance.
 - Return the official HDFC factsheet link for the named scheme, with one citation and the required update footer.
 
-## 9. Response Validation
+## 9. Phase 4 — Response Validation
 
 ### Step 21: Validate all responses
 
@@ -462,7 +486,7 @@ For:
 
 Return the allowed fallback text and a relevant official source. Do not hide failures behind plausible generated content.
 
-## 10. Privacy and Security
+## 10. Phase 1 Baseline and Ongoing — Privacy and Security
 
 ### Step 23: Add privacy controls
 
@@ -501,7 +525,7 @@ Add:
 - Timeout controls for fetch and generation calls.
 - Generic API error responses.
 
-## 11. Multi-Thread Frontend
+## 11. Phase 5 — Multi-Thread Frontend
 
 ### Step 25: Create the Next.js application
 
@@ -578,7 +602,7 @@ Configure `ALLOWED_ORIGINS` separately for preview and production domains.
 
 Do not accept raw HTML from Gemini.
 
-## 12. GitHub Actions Scheduler
+## 12. Phase 6 — GitHub Actions Scheduler
 
 ### Step 29: Configure the refresh workflow
 
@@ -619,7 +643,7 @@ Add refresh health notification options:
 
 GitHub cron delays are possible, so show refresh freshness rather than guaranteeing exact execution timing.
 
-## 13. Railway Deployment
+## 13. Phase 6 — Railway Deployment
 
 ### Step 32: Prepare the backend image
 
@@ -650,7 +674,7 @@ Start with one Uvicorn worker and scale workers only after memory testing.
 
 ### Step 34: Validate Railway startup
 
-Before frontend deployment:
+Before frontend staging deployment:
 
 1. Deploy the backend.
 2. Check `/health`.
@@ -660,9 +684,9 @@ Before frontend deployment:
 6. Verify source domain and footer.
 7. Check memory peak and startup time.
 
-## 14. Vercel Deployment
+## 14. Phase 6 — Vercel Deployment
 
-### Step 35: Deploy the frontend
+### Step 35: Deploy the frontend to preview/staging
 
 Configure:
 
@@ -687,7 +711,7 @@ Verify:
 - Mobile layout is usable.
 - Loading and error states are clear.
 
-## 15. Testing Plan
+## 15. Phase 7 — Integrated Testing Plan
 
 ### Step 37: Add unit tests
 
@@ -748,7 +772,7 @@ Mock Gemini and network calls by default. Use live Gemini validation only in ded
 
 Use public official factsheet excerpts and sanitized HTML fixtures. Do not add real account information or personal identifiers to tests.
 
-## 16. Documentation and Operational README
+## 16. Phase 8 — Documentation and Operational README
 
 ### Step 41: Update the README
 
@@ -779,7 +803,7 @@ Clearly state:
 - The application does not calculate returns or offer investment advice.
 - Statements and account actions may require Groww or the AMC's official account process.
 
-## 17. Acceptance and Rollout
+## 17. Phase 7–8 — Acceptance and Rollout
 
 ### Step 43: Internal acceptance
 
@@ -817,7 +841,7 @@ For each answer, verify:
 - The exact update footer.
 - No unsupported or synthesized facts.
 
-### Step 46: Production rollout
+### Step 46: Production rollout (Phase 8; only after Phase 7 acceptance)
 
 1. Deploy the backend with the initial index.
 2. Verify health endpoints.
