@@ -2,7 +2,7 @@
 
 ## Overview
 
-The objective of this project is to build a facts-only FAQ assistant for mutual fund schemes, using Groww as the reference product context. The assistant will answer objective, verifiable queries related to mutual funds by retrieving information exclusively from official public sources, such as AMC (Asset Management Company) websites, AMFI, and SEBI.
+The objective of this project is to build a facts-only FAQ assistant for mutual fund schemes, using Groww as the reference product context. The current pre-chunk extraction uses the five configured Groww scheme pages for scheme-specific attributes and AMFI/SEBI sources for investor and regulatory information. HDFC AMC sources remain preferred where accessible; they are not fetched from datacenter environments returning HTTP 403.
 
 The system must strictly avoid providing investment advice, opinions, or recommendations. Every response must include a single, clear source link and adhere to defined constraints around clarity, accuracy, and compliance.
 
@@ -11,7 +11,7 @@ The system must strictly avoid providing investment advice, opinions, or recomme
 Design and implement a lightweight Retrieval-Augmented Generation (RAG)-based assistant that:
 
 - Answers factual queries about mutual fund schemes
-- Uses a curated corpus of official documents
+- Uses a curated corpus with source URLs and field-level provenance
 - Provides concise, source-backed responses
 
 ## Target Users
@@ -73,8 +73,9 @@ The solution should include a simple interface with:
 
 ### Data and Sources
 
-- Use only official public sources (AMC, AMFI, SEBI)
-- Do not use third-party blogs or aggregator websites
+- Allow Groww only for the five explicitly configured HDFC scheme pages and the six extracted scheme attributes
+- Use AMFI and SEBI for supporting investor, CAS, and regulatory information
+- Do not use third-party blogs or any other aggregator websites
 
 ### Privacy and Security
 

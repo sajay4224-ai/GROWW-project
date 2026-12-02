@@ -2,7 +2,7 @@
 
 ## 1. Goal
 
-Build a facts-only mutual fund FAQ assistant for five HDFC Direct-Growth schemes. The system must answer only from curated official documents, return at most three sentences, include exactly one citation, include an update date, and refuse advisory or comparison questions.
+Build a facts-only mutual fund FAQ assistant for five HDFC Direct-Growth schemes. The system must answer only from curated, source-backed documents, return at most three sentences, include exactly one citation, include an update date, and refuse advisory or comparison questions.
 
 The product has three main components:
 
@@ -12,8 +12,8 @@ The product has three main components:
 
 ## 2. Implementation Principles
 
-- Sources are restricted to HDFC AMC, AMFI, and SEBI.
-- Groww URLs are used only as scheme discovery hints or reference links. They are not treated as source-of-truth evidence.
+- The current pre-chunk source policy allowlists only the five configured Groww scheme pages for scheme-specific attributes; AMFI and SEBI remain supporting sources for investor and regulatory information.
+- HDFC AMC URLs remain preferred where accessible, but are not fetched from datacenter environments returning HTTP 403. Groww data is third-party and must not be represented as official HDFC AMC facts.
 - Every answer must be traceable to one source document and one source URL.
 - The generator must not infer facts that are absent from retrieved chunks.
 - Performance numbers are not calculated or compared; performance questions redirect to the official HDFC factsheet.
@@ -159,7 +159,7 @@ The initial corpus index should include these HDFC schemes:
 
 Scheme aliases should be normalized in `schemes.json`, for example “HDFC mid cap direct growth”, “mid cap fund”, and the Groww slug.
 
-The Groww discovery links in the problem statement can help verify scheme names, but facts must come from official documents:
+The five configured Groww pages are the current scheme-attribute sources. Their facts must retain field-level evidence and extraction dates:
 
 - [HDFC Mid-Cap Fund](https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth)
 - [HDFC Small-Cap Fund](https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth)
@@ -281,8 +281,9 @@ Only add URLs whose domain belongs to the allowlist:
 - `*.hdfcfund.com`
 - `*.amfiindia.com`
 - `*.sebi.gov.in`
+- `*.groww.in` (only the five configured HDFC scheme pages)
 
-All PDFs and pages must be HTTP 200 responses, have an official source hostname, and have a final URL in the allowlist after redirects. Reject Groww, blogs, aggregators, and redirected third-party domains.
+All pages must be HTTP 200 responses and have a final URL in the allowlist after redirects. Reject unconfigured Groww pages, blogs, other aggregators, and redirected third-party domains. Step 7.1 requires the six scheme fields, per-field evidence, and a source-page/scheme identity match before approval.
 
 ### 7.2 Daily Refresh
 

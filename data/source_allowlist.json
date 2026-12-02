@@ -1,0 +1,27 @@
+{
+  "allowed_hosts": [
+    "*.hdfcfund.com",
+    "*.amfiindia.com",
+    "*.sebi.gov.in",
+    "*.groww.in"
+  ],
+  "allowed_roots": [
+    "hdfcfund.com",
+    "amfiindia.com",
+    "sebi.gov.in",
+    "groww.in"
+  ],
+  "shared_educational_urls": [
+    "https://www.amfiindia.com/",
+    "https://investor.sebi.gov.in/consolidated_account_statement.html"
+  ],
+  "groww_scheme_urls": [
+    "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+    "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+    "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth"
+  ],
+  "require_https": true,
+  "forbidden_discovery_hosts": []
+}

@@ -1,0 +1,134 @@
+{
+  "schemes": [
+    {
+      "scheme_id": "hdfc-mid-cap-direct-growth",
+      "canonical_name": "HDFC Mid-Cap Fund - Direct Growth",
+      "search_aliases": [
+        "HDFC Mid-Cap Fund",
+        "HDFC Mid Cap Fund",
+        "HDFC mid cap direct growth",
+        "mid cap fund",
+        "hdfc-mid-cap-fund-direct-growth"
+      ],
+      "groww_discovery_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "hdfc_official_source_urls": [
+        "https://www.hdfcfund.com/mutual-funds/factsheets",
+        "https://www.hdfcfund.com/statutory-disclosure"
+      ],
+      "factsheet_url": "https://www.hdfcfund.com/mutual-funds/factsheets",
+      "sid_url": "https://www.hdfcfund.com/statutory-disclosure",
+      "kim_url": "https://www.hdfcfund.com/statutory-disclosure",
+      "amfi_source_urls": [
+        "https://www.amfiindia.com/"
+      ],
+      "sebi_source_urls": [
+        "https://investor.sebi.gov.in/consolidated_account_statement.html"
+      ],
+      "factsheet_refresh_frequency": "monthly"
+    },
+    {
+      "scheme_id": "hdfc-small-cap-direct-growth",
+      "canonical_name": "HDFC Small-Cap Fund - Direct Growth",
+      "search_aliases": [
+        "HDFC Small-Cap Fund",
+        "HDFC Small Cap Fund",
+        "HDFC small cap direct growth",
+        "small cap fund",
+        "hdfc-small-cap-fund-direct-growth"
+      ],
+      "groww_discovery_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+      "hdfc_official_source_urls": [
+        "https://www.hdfcfund.com/mutual-funds/factsheets",
+        "https://www.hdfcfund.com/statutory-disclosure"
+      ],
+      "factsheet_url": "https://www.hdfcfund.com/mutual-funds/factsheets",
+      "sid_url": "https://www.hdfcfund.com/statutory-disclosure",
+      "kim_url": "https://www.hdfcfund.com/statutory-disclosure",
+      "amfi_source_urls": [
+        "https://www.amfiindia.com/"
+      ],
+      "sebi_source_urls": [
+        "https://investor.sebi.gov.in/consolidated_account_statement.html"
+      ],
+      "factsheet_refresh_frequency": "monthly"
+    },
+    {
+      "scheme_id": "hdfc-large-cap-direct-growth",
+      "canonical_name": "HDFC Large-Cap Fund - Direct Growth",
+      "search_aliases": [
+        "HDFC Large-Cap Fund",
+        "HDFC Large Cap Fund",
+        "HDFC large cap direct growth",
+        "large cap fund",
+        "hdfc-large-cap-fund-direct-growth"
+      ],
+      "groww_discovery_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "hdfc_official_source_urls": [
+        "https://www.hdfcfund.com/mutual-funds/factsheets",
+        "https://www.hdfcfund.com/statutory-disclosure"
+      ],
+      "factsheet_url": "https://www.hdfcfund.com/mutual-funds/factsheets",
+      "sid_url": "https://www.hdfcfund.com/statutory-disclosure",
+      "kim_url": "https://www.hdfcfund.com/statutory-disclosure",
+      "amfi_source_urls": [
+        "https://www.amfiindia.com/"
+      ],
+      "sebi_source_urls": [
+        "https://investor.sebi.gov.in/consolidated_account_statement.html"
+      ],
+      "factsheet_refresh_frequency": "monthly"
+    },
+    {
+      "scheme_id": "hdfc-silver-etf-fof-direct-growth",
+      "canonical_name": "HDFC Silver ETF Fund of Fund - Direct Growth",
+      "search_aliases": [
+        "HDFC Silver ETF Fund of Fund",
+        "HDFC Silver ETF FoF",
+        "Silver ETF FOF",
+        "Silver ETF Fund of Fund",
+        "hdfc-silver-etf-fof-direct-growth"
+      ],
+      "groww_discovery_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+      "hdfc_official_source_urls": [
+        "https://www.hdfcfund.com/mutual-funds/factsheets",
+        "https://www.hdfcfund.com/statutory-disclosure"
+      ],
+      "factsheet_url": "https://www.hdfcfund.com/mutual-funds/factsheets",
+      "sid_url": "https://www.hdfcfund.com/statutory-disclosure",
+      "kim_url": "https://www.hdfcfund.com/statutory-disclosure",
+      "amfi_source_urls": [
+        "https://www.amfiindia.com/"
+      ],
+      "sebi_source_urls": [
+        "https://investor.sebi.gov.in/consolidated_account_statement.html"
+      ],
+      "factsheet_refresh_frequency": "monthly"
+    },
+    {
+      "scheme_id": "hdfc-multi-cap-direct-growth",
+      "canonical_name": "HDFC Multi-Cap Fund - Direct Growth",
+      "search_aliases": [
+        "HDFC Multi-Cap Fund",
+        "HDFC Multi Cap Fund",
+        "HDFC multi cap direct growth",
+        "multi cap fund",
+        "hdfc-multi-cap-fund-direct-growth"
+      ],
+      "groww_discovery_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+      "hdfc_official_source_urls": [
+        "https://www.hdfcfund.com/mutual-funds/factsheets",
+        "https://www.hdfcfund.com/statutory-disclosure"
+      ],
+      "factsheet_url": "https://www.hdfcfund.com/mutual-funds/factsheets",
+      "sid_url": "https://www.hdfcfund.com/statutory-disclosure",
+      "kim_url": "https://www.hdfcfund.com/statutory-disclosure",
+      "amfi_source_urls": [
+        "https://www.amfiindia.com/"
+      ],
+      "sebi_source_urls": [
+        "https://investor.sebi.gov.in/consolidated_account_statement.html"
+      ],
+      "factsheet_refresh_frequency": "monthly"
+    }
+  ]
+}

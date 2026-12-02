@@ -19,7 +19,7 @@ Build and deploy a facts-only Retrieval-Augmented Generation assistant for five 
 - The first implementation is a monorepo containing the FastAPI backend and Next.js frontend.
 - The initial corpus has five HDFC schemes.
 - Official factsheets, SID/KIM documents, AMFI documents, and SEBI documents are public and downloadable.
-- Groww URLs are discovery references only.
+- Groww is allowlisted only for the five configured HDFC scheme pages and six scheme attributes; AMFI/SEBI remain supporting sources. This user-directed source-policy exception supersedes the earlier official-only assumption for scheme attributes.
 - GitHub Actions is the selected scheduler.
 - The backend is protected with HTTPS and secret environment variables.
 - No user personal or financial identifiers are collected.
@@ -178,7 +178,7 @@ Create `scripts/refresh_corpus.py` or `app/rag/ingest.py` to:
 7. Require an HTTP success response.
 8. Record status codes, source URLs, and fetch failures.
 
-Never crawl unrestricted pages or use Groww as factual evidence.
+Fetch only the five configured Groww scheme pages for the six configured scheme attributes. Never crawl unrestricted Groww pages or use other blogs/aggregators as factual evidence.
 
 ### Step 7: Extract document content
 
@@ -337,7 +337,7 @@ Do not introduce a memory-heavy standalone vector database. Keep the active vers
 During refresh:
 
 1. Acquire an async refresh lock.
-2. Load approved scheme/source metadata and fetch only allowlisted HDFC, AMFI, and SEBI URLs; validate final redirect hosts.
+2. Load approved scheme/source metadata and fetch only allowlisted Groww scheme pages plus AMFI/SEBI supporting URLs; validate final redirect hosts.
 3. Reuse unchanged documents by checksum. If an individual source is unavailable, report it and retain its last known-good content with stale status rather than deleting it or replacing it with partial content.
 4. Build a candidate index in temporary storage, including embeddings, metadata, source status, and index version.
 5. Validate source domains, required metadata, scheme coverage, chunk integrity, and retrieval smoke tests.
