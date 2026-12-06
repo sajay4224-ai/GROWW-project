@@ -5,7 +5,11 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
+import app.api.corpus as corpus_api
+import app.api.health as health_api
+from app.config import Settings
 from app.main import app
+from app.models.index import RefreshResponse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +50,12 @@ def test_source_allowlist_restricts_official_domains():
     }
 
 
-def test_health_endpoints():
+def test_health_endpoints(monkeypatch, tmp_path):
+    monkeypatch.setattr(
+        health_api,
+        "get_settings",
+        lambda: Settings(active_index_path=str(tmp_path / "index")),
+    )
     with TestClient(app) as client:
         assert client.get("/health").json() == {"status": "ok"}
 
@@ -64,7 +73,7 @@ def test_chat_contract_accepts_uuid_and_enforces_question_limit():
 
         assert response.status_code == 200
         body = response.json()
-        assert body["mode"] == "fallback"
+        assert body["mode"] == "clarification"
         assert body["source_url"].startswith("https://")
         assert "thread_id" in body
         assert "Last updated from sources:" in body["answer"]
@@ -78,6 +87,11 @@ def test_chat_contract_accepts_uuid_and_enforces_question_limit():
 
 def test_refresh_requires_constant_time_bearer(monkeypatch):
     monkeypatch.setenv("CORPUS_REFRESH_SECRET", "test-refresh-secret")
+    monkeypatch.setattr(
+        corpus_api,
+        "refresh_corpus_index",
+        lambda index_root: RefreshResponse(status="ok", index_version="test-version"),
+    )
 
     with TestClient(app) as client:
         unauthorized = client.post("/internal/corpus/refresh")
@@ -87,4 +101,5 @@ def test_refresh_requires_constant_time_bearer(monkeypatch):
             "/internal/corpus/refresh",
             headers={"Authorization": "Bearer test-refresh-secret"},
         )
-        assert accepted_secret.status_code == 501
+        assert accepted_secret.status_code == 200
+        assert accepted_secret.json()["status"] == "ok"

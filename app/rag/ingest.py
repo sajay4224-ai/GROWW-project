@@ -46,6 +46,7 @@ class TableReport:
     units: list[str]
     footnotes: list[str]
     uncertain_cells: list[str] = field(default_factory=list)
+    rows: list[list[str]] = field(default_factory=list)
 
 
 @dataclass
@@ -442,13 +443,15 @@ def extract_html_table(table) -> tuple[TableReport, list[str]]:
         units,
         footnotes,
         uncertain,
+        data_rows,
     ), warnings
 
 
 def format_table_for_inspection(table: TableReport) -> str:
-    header = " | ".join(table.headers)
-    row_summary = f"{table.row_count} data rows"
-    return f"{table.caption}\n{header}\n{row_summary}"
+    lines = [table.caption, " | ".join(table.headers)]
+    lines.extend(" | ".join(row) for row in table.rows)
+    lines.extend(f"Footnote: {footnote}" for footnote in table.footnotes)
+    return "\n".join(lines)
 
 
 def extract_pdf(content: bytes, canonical_url: str) -> tuple[str, list[TextBlock], list[TableReport], list[str], str | None, int, int]:

@@ -29,6 +29,7 @@ from app.rag.ingest import (
     resolve_redirects,
     extract_response,
 )
+from app.rag.chunk import chunk_approved_documents, serialize_chunking_result
 
 
 def collect_urls(scheme_manifest: dict, allowlist: dict) -> list[tuple[str, str | None]]:
@@ -279,7 +280,7 @@ def run_offline_inspection(processed_path: str) -> dict:
         reports,
         extracted_documents,
     )
-    return {
+    result = {
         "documents_checked": len(reports),
         "approved": sum(report["review_status"] == "approved" for report in reports),
         "quarantined": sum(report["review_status"] == "quarantined" for report in reports),
@@ -291,6 +292,12 @@ def run_offline_inspection(processed_path: str) -> dict:
             check["review_status"] == "approved" for check in checks
         ) else "failed",
     }
+    chunking = chunk_approved_documents(
+        extracted_documents,
+        schemes,
+    )
+    result["chunking"] = serialize_chunking_result(chunking)
+    return result
 
 
 def save_inspection_cache(path: str | None, result: dict) -> None:
@@ -384,6 +391,11 @@ def run_live_refresh(timeout: float = 20.0, inspection_cache: str | None = None)
         check["review_status"] == "approved"
         for check in result["scheme_source_checks"]
     ) else "failed"
+    chunking = chunk_approved_documents(
+        extracted_documents,
+        schemes,
+    )
+    result["chunking"] = serialize_chunking_result(chunking)
     return result
 
 
@@ -403,9 +415,18 @@ def save_processed_data(path: str, result: dict) -> None:
     )
 
 
+def save_chunks(path: str, result: dict) -> None:
+    output_path = Path(path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(result.get("chunking", {}), indent=2),
+        encoding="utf-8",
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Inspect Groww scheme facts and AMFI/SEBI sources without chunking"
+        description="Inspect approved sources and build traceable document chunks"
     )
     parser.add_argument("--timeout", type=float, default=20.0)
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON")
@@ -424,6 +445,11 @@ def main() -> int:
         default=str(ROOT / "data/processed/extracted_documents.json"),
         help="Path for extracted blocks and inspection reports",
     )
+    parser.add_argument(
+        "--chunks-output",
+        default=str(ROOT / "data/processed/chunks.json"),
+        help="Path for the Step 8 chunk artifact",
+    )
     args = parser.parse_args()
 
     if args.offline:
@@ -435,9 +461,15 @@ def main() -> int:
         )
     save_inspection_cache(args.inspection_cache, result)
     save_processed_data(args.processed_output, result)
+    save_chunks(args.chunks_output, result)
     if args.json:
-        print(json.dumps({key: value for key, value in result.items()
-                          if key != "extracted_documents"}, indent=2))
+        json_result = {
+            key: value
+            for key, value in result.items()
+            if key not in ("extracted_documents", "chunking")
+        }
+        json_result["chunking_summary"] = result.get("chunking", {}).get("summary", {})
+        print(json.dumps(json_result, indent=2))
     else:
         print(
             f"documents_checked={result['documents_checked']} "
@@ -445,8 +477,10 @@ def main() -> int:
             f"quarantined={result['quarantined']} "
             f"failed={result['failed']} "
             f"step_7_1={result['step_7_1_status']} "
-            f"processed_output={args.processed_output}"
+            f"processed_output={args.processed_output} "
+            f"chunks_output={args.chunks_output}"
         )
+        print(f"chunking={result['chunking']['summary']}")
         for document in result["extracted_documents"]:
             report = document["inspection"]
             extraction = document["extraction"]

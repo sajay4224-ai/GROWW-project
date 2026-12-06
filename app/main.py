@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 import sys
@@ -42,7 +43,8 @@ class RequestSizeMiddleware(BaseHTTPMiddleware):
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     active_index = Path(settings.active_index_path)
-    app.state.active_index_available = active_index.exists()
+    app.state.active_index_available = (active_index / "active.json").is_file()
+    app.state.refresh_lock = asyncio.Lock()
     logging.getLogger("app").info(
         json.dumps(
             {

@@ -261,7 +261,7 @@ Use environment variables:
 
 ```text
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-3.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 GEMINI_BASE_URL=https://generativelanguage.googleapis.com
 CORPUS_REFRESH_SECRET=
 ALLOWED_ORIGINS=https://project.vercel.app

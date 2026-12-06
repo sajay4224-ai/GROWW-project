@@ -11,6 +11,7 @@ class ChatMode(str, Enum):
     REFUSAL = "refusal"
     CLARIFICATION = "clarification"
     FALLBACK = "fallback"
+    PERFORMANCE = "performance"
 
 
 class ChatRequest(BaseModel):

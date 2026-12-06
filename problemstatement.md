@@ -122,7 +122,7 @@ The goal is to build a trustworthy, transparent, and compliant mutual fund FAQ a
 ## Details to Be Noted
 
 1. LLM for this project: Gemini API
-2. Gemini model: gemini-3.5-flash
+2. Gemini model: gemini-3.5-flash-lite
 3. Gemini base URL: https://googleapis.com
 4. Backend deployment via Railway and frontend deployment via Vercel
 5. Use either an in-app FastAPI scheduler for 24 hours or a GitHub Actions 24-hour scheduler, whichever is best

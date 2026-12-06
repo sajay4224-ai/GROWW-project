@@ -11,5 +11,7 @@ venv/
 node_modules/
 .next/
 .vercel/
+*.tsbuildinfo
 /data/index/
+/data/models/
 *.log

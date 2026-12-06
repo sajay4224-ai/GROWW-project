@@ -1,7 +1,9 @@
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    EMBEDDING_ONNX_PATH=/opt/models/all-MiniLM-L6-v2/model.onnx \
+    EMBEDDING_TOKENIZER_PATH=/opt/models/all-MiniLM-L6-v2/tokenizer.json
 
 RUN addgroup --system app && adduser --system --ingroup app app
 
@@ -9,6 +11,10 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
+
+COPY scripts/fetch_embedding_model.py ./scripts/fetch_embedding_model.py
+RUN python scripts/fetch_embedding_model.py \
+      --output-dir /opt/models/all-MiniLM-L6-v2
 
 COPY app ./app
 COPY data ./data

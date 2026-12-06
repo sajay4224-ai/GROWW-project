@@ -4,8 +4,11 @@ from fastapi import APIRouter
 
 from app.config import get_settings
 from app.models.index import IndexHealth
+from app.rag.index import IndexStore
+from app.rag.ingest import load_json
 
 router = APIRouter()
+ROOT = Path(__file__).resolve().parents[2]
 
 
 @router.get("/health")
@@ -15,7 +18,6 @@ async def health() -> dict[str, str]:
 
 @router.get("/health/corpus", response_model=IndexHealth)
 async def corpus_health() -> IndexHealth:
-    active_index = Path(get_settings().active_index_path)
-    if not active_index.exists():
-        return IndexHealth(status="unavailable")
-    return IndexHealth(status="unavailable")
+    allowlist = load_json(ROOT / "data/source_allowlist.json")
+    store = IndexStore(get_settings().active_index_path, allowlist)
+    return store.health()

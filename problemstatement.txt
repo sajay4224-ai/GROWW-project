@@ -90,7 +90,7 @@ receive only verified, source-backed financial information, without any advisory
 speculative content.
 Details to be noted:
 1) LLM for this project: Gemini API
-2) Gemini Model: gemini-3.5-flash
+2) Gemini Model: gemini-3.5-flash-lite
 3) gemini base URL: https://googleapis.com
 3) Backend deplyment via Railway & Frontend deployment via Vercel
 4) Either in-app fastAPI scheduler for 24hrs or Github actuons 24hrs scheduler to be added based on whichever is best

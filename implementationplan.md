@@ -112,7 +112,7 @@ Configure local and deployed values:
 
 ```text
 GEMINI_API_KEY
-GEMINI_MODEL=gemini-3.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 GEMINI_BASE_URL=https://generativelanguage.googleapis.com
 CORPUS_REFRESH_SECRET
 ALLOWED_ORIGINS
@@ -294,7 +294,9 @@ Reject or flag chunks that:
 - Exceed the embedding model's token limit after safe splitting.
 - Lose source/page/section traceability.
 
-Record counts for extracted blocks, accepted chunks, duplicate chunks, rejected chunks, and oversized atomic chunks in the refresh report. Add deterministic fixtures for prose overlap, section boundaries, lists, multi-page tables, footnotes, and malformed tables. Verify that every chunk can be traced to exactly one source document and URL before it is embedded.
+Record counts for extracted blocks, accepted chunks, duplicat 1 . i
+
+.e chunks, rejected chunks, and oversized atomic chunks in the refresh report. Add deterministic fixtures for prose overlap, section boundaries, lists, multi-page tables, footnotes, and malformed tables. Verify that every chunk can be traced to exactly one source document and URL before it is embedded.
 
 ### Step 9: Generate embeddings
 
@@ -310,7 +312,7 @@ Recommended approach:
 
 For local development, allow a provider dependency to be optional. The deployed image must meet the 512 MB Railway memory limit. Benchmark model startup and a few sequential questions before production deployment.
 
-## 6. Phase 3 — Index Storage and Atomic Refresh
+## 6. Phase 3 — Index Storage and Atomic Refresh l :
 
 ### Step 10: Build the disk index
 
@@ -414,11 +416,11 @@ For factual queries:
 
 1. Generate the query embedding.
 2. Run semantic retrieval for the top eight chunks and lexical retrieval for exact facts/terms such as “expense ratio”, “exit load”, “lock-in”, “riskometer”, and “benchmark”.
-3. Filter to the identified scheme when applicable, then merge and deduplicate results.
-4. Rank by scheme match, semantic/keyword relevance, document type, and publication date/freshness.
+3. If a scheme is identified, apply a hard `scheme_id` filter to both searches before merging; a high semantic score from another scheme must never satisfy the request. Merge and deduplicate the filtered results.
+4. Rank by semantic and lexical relevance, document type, and publication date/freshness; use scheme match as a filter, not as a soft boost.
 5. Select at most five supporting chunks and require every selected source host to pass the allowlist.
 
-Use a calibrated minimum confidence threshold. Do not send weak, stale-for-the-request, or mismatched evidence to Gemini. Retrieve against the current question and approved index only; `thread_id` separates UI conversations but prior thread messages are not evidence.
+Use a minimum confidence threshold and test it against positive and near-miss retrieval fixtures. The initial implementation uses 0.55 as a conservative starting point, not a fully calibrated production threshold; recalibrate it as representative approved corpus coverage grows. Do not send weak, stale-for-the-request, or mismatched evidence to Gemini. Retrieve against the current question and approved index only; `thread_id` separates UI conversations but prior thread messages are not evidence.
 
 ### Step 16: Handle no evidence
 
@@ -438,7 +440,7 @@ When a scheme-specific fact is unavailable, do not infer a value from a similar 
 Create `app/rag/gemini.py` or an equivalent module that:
 
 - Reads `GEMINI_API_KEY`.
-- Uses `GEMINI_MODEL=gemini-3.5-flash`.
+- Uses `GEMINI_MODEL=gemini-3.5-flash-lite`.
 - Uses `GEMINI_BASE_URL=https://generativelanguage.googleapis.com`.
 - Sends only the current question and approved retrieved chunks as evidence; never include prior chat messages as factual context.
 - Uses a small token limit.

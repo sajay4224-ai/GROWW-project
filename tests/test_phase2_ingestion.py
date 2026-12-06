@@ -7,7 +7,10 @@ import httpx
 import pytest
 
 from app.rag.ingest import (
+    ExtractionResult,
     SourceValidationError,
+    TableReport,
+    TextBlock,
     detect_scheme,
     extract_response,
     inspect_extraction,
@@ -15,6 +18,7 @@ from app.rag.ingest import (
     load_json,
     validate_https_url,
 )
+from app.rag.chunk import chunk_approved_documents
 from scripts.refresh_corpus import (
     build_scheme_source_checks,
     collect_urls,
@@ -302,3 +306,210 @@ def test_curated_fixture_passes_step_7_1_for_all_five_schemes():
     assert len(checks) == 5
     assert all(check["review_status"] == "approved" for check in checks)
     assert all(all(check["fact_coverage"].values()) for check in checks)
+
+
+def _approved_extraction(blocks, tables=None):
+    extraction = ExtractionResult(
+        canonical_source_url="https://www.amfiindia.com/education",
+        final_url="https://www.amfiindia.com/education",
+        final_host="www.amfiindia.com",
+        http_status=200,
+        content_type="text/html",
+        document_checksum="a" * 64,
+        title="Investor education",
+        document_type="html",
+        scheme_id=None,
+        shared_scope="shared educational scope",
+        publication_date=None,
+        extraction_date="2026-12-06",
+        pdf_page_count=None,
+        extracted_page_count=1,
+        empty_page_count=0,
+        total_text_length=sum(len(block.text) for block in blocks),
+        blocks=blocks,
+        tables=tables or [],
+        headings=[],
+        paragraph_count=sum(block.kind == "paragraph" for block in blocks),
+        list_count=sum(block.kind == "list" for block in blocks),
+        table_count=len(tables or []),
+        warnings=[],
+    )
+    return {
+        "inspection": {"review_status": "approved"},
+        "extraction": asdict(extraction),
+    }
+
+
+def test_chunker_applies_prose_overlap_without_crossing_sections():
+    sentence = (
+        "Mutual fund investors should review the scheme information carefully "
+        "before making an investment decision. "
+    )
+    long_text = sentence * 18
+    document = _approved_extraction([
+        TextBlock("paragraph", long_text, page_number=1, heading_path="Investor guide"),
+        TextBlock(
+            "paragraph",
+            "A different section explains an unrelated definition.",
+            page_number=1,
+            heading_path="Definitions",
+        ),
+    ])
+
+    result = chunk_approved_documents(
+        [document],
+        {"schemes": []},
+        token_counter=lambda value: len(value.split()),
+        max_tokens=300,
+        target_min_chars=400,
+        target_max_chars=500,
+        overlap_chars=50,
+    )
+
+    prose_chunks = [
+        chunk for chunk in result.chunks
+        if chunk.metadata.section_heading_path == "Investor guide"
+    ]
+    assert len(prose_chunks) >= 3
+    assert all(len(chunk.text) <= 500 for chunk in prose_chunks)
+    assert all(len(chunk.text) >= 400 for chunk in prose_chunks[:-1])
+    assert all(
+        len(chunk.embedding_text.split()) <= 300
+        for chunk in result.chunks
+    )
+    overlap = " ".join(prose_chunks[0].text.split()[-5:])
+    assert overlap in prose_chunks[1].text[:50]
+    definitions = next(
+        chunk for chunk in result.chunks
+        if chunk.metadata.section_heading_path == "Definitions"
+    )
+    assert definitions.text == "A different section explains an unrelated definition."
+    assert all(chunk.metadata.shared_scope == "shared educational scope" for chunk in result.chunks)
+
+
+def test_chunker_repeats_table_headers_and_footnotes_with_rows():
+    table = TableReport(
+        caption="Exit load",
+        headers=["Investor category", "Charge", "Applicable period"],
+        row_count=2,
+        units=["%"],
+        footnotes=["Applicable to redemptions made before the stated period."],
+        rows=[
+            ["All investors", "1%", "Within one year"],
+            ["Eligible units", "Nil", "After one year"],
+        ],
+    )
+    next_page_table = TableReport(
+        caption="Exit load",
+        headers=["Investor category", "Charge", "Applicable period"],
+        row_count=1,
+        units=["%"],
+        footnotes=["Applicable to redemptions made before the stated period."],
+        rows=[["Specified units", "0.5%", "Within six months"]],
+    )
+    document = _approved_extraction([
+        TextBlock("table", "Exit load table", page_number=2, heading_path="Charges"),
+        TextBlock("table", "Exit load table", page_number=3, heading_path="Charges"),
+    ], [table, next_page_table])
+
+    result = chunk_approved_documents(
+        [document],
+        {"schemes": []},
+        token_counter=lambda value: len(value.split()),
+        max_tokens=300,
+    )
+
+    assert len(result.chunks) == 2
+    page_two = next(chunk for chunk in result.chunks if chunk.metadata.page_number == 2)
+    page_three = next(chunk for chunk in result.chunks if chunk.metadata.page_number == 3)
+    for chunk in result.chunks:
+        assert "Investor category | Charge | Applicable period" in chunk.text
+        assert "Applicable to redemptions made before the stated period." in chunk.text
+    assert "Investor category=All investors | Charge=1% | Applicable period=Within one year" in page_two.text
+    assert "Investor category=Eligible units | Charge=Nil | Applicable period=After one year" in page_two.text
+    assert "Investor category=Specified units | Charge=0.5% | Applicable period=Within six months" in page_three.text
+
+
+def test_chunk_ids_and_index_version_are_stable():
+    document = _approved_extraction([
+        TextBlock(
+            "paragraph",
+            "Mutual funds pool investor contributions to pursue a stated objective.",
+            page_number=1,
+            heading_path="Definitions",
+        ),
+    ])
+    tokenizer = lambda value: len(value.split())
+    first = chunk_approved_documents(
+        [document], {"schemes": []}, token_counter=tokenizer
+    )
+    second = chunk_approved_documents(
+        [document], {"schemes": []}, token_counter=tokenizer
+    )
+
+    assert first.index_version == second.index_version
+    assert [chunk.metadata.chunk_id for chunk in first.chunks] == [
+        chunk.metadata.chunk_id for chunk in second.chunks
+    ]
+
+
+def test_chunker_keeps_list_lead_in_with_bullets():
+    document = _approved_extraction([
+        TextBlock(
+            "paragraph",
+            "Investors should retain these documents:",
+            page_number=1,
+            heading_path="Record keeping",
+        ),
+        TextBlock(
+            "list",
+            "Account statement",
+            page_number=1,
+            heading_path="Record keeping",
+        ),
+        TextBlock(
+            "list",
+            "Transaction confirmation",
+            page_number=1,
+            heading_path="Record keeping",
+        ),
+    ])
+
+    result = chunk_approved_documents(
+        [document],
+        {"schemes": []},
+        token_counter=lambda value: len(value.split()),
+        max_tokens=300,
+    )
+
+    assert len(result.chunks) == 1
+    assert result.chunks[0].text == (
+        "Investors should retain these documents:\n"
+        "- Account statement\n"
+        "- Transaction confirmation"
+    )
+
+
+def test_chunker_excludes_unapproved_documents_and_rejects_ambiguous_tables():
+    ambiguous = TableReport(
+        caption="Exit load",
+        headers=["Investor category", "Charge"],
+        row_count=1,
+        units=[],
+        footnotes=[],
+        uncertain_cells=["row 2: expected 2 cells, found 1"],
+        rows=[["All investors", "1%"]],
+    )
+    document = _approved_extraction([
+        TextBlock("table", "Exit load table", page_number=1, heading_path="Charges"),
+    ], [ambiguous])
+    quarantined = {
+        "inspection": {"review_status": "quarantined"},
+        "extraction": document["extraction"],
+    }
+
+    result = chunk_approved_documents([document, quarantined], {"schemes": []})
+
+    assert not result.chunks
+    assert len(result.documents) == 1
+    assert result.documents[0].rejected_chunk_count == 1
