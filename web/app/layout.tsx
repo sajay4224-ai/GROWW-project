@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Fund Facts | HDFC Mutual Fund FAQ",
+  title: "Fund Facts — Clear answers from HDFC scheme sources",
   description:
-    "A facts-only FAQ for five HDFC Direct-Growth mutual fund schemes.",
+    "Ask about HDFC mutual fund scheme facts and get clear, source-backed answers. Facts-only, never investment advice.",
 };
 
 export default function RootLayout({

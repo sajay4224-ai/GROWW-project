@@ -72,6 +72,7 @@ Never commit secret values or `.env` files.
 - `POST /internal/corpus/refresh`
 - `GET /health`
 - `GET /health/corpus`
+- `GET /api/corpus-health` (alias for corpus health)
 
 Chat requests contain only a thread ID and current question. The backend does not retain thread history or collect personal identifiers.
 
@@ -86,7 +87,7 @@ Run the frontend locally:
 ```bash
 cd web
 npm install
-API_PROXY_URL=http://127.0.0.1:8000 npm run dev
+API_PROXY_URL=http://localhost:8000 npm run dev
 ```
 
 Set `API_PROXY_URL` as a server-only Vercel environment variable for preview

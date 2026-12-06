@@ -629,6 +629,22 @@ Configure `ALLOWED_ORIGINS` separately for preview and production domains.
 
 Do not accept raw HTML from Gemini.
 
+### Phase 5 edge-case scenario: concurrent replies across threads
+
+**Automated check:** `web/components/chat-experience.test.tsx` holds both
+`/api/chat` responses pending and completes them in reverse order.
+
+1. In conversation A, submit a question and leave its request pending.
+2. Create or select conversation B, submit a different question, and leave that
+   request pending too.
+3. Let B's response complete first, then let A's response complete.
+4. Select each conversation and inspect its messages and loading state.
+
+**Expected:** Each assistant reply appears only in the conversation whose
+`thread_id` was sent with that request, regardless of completion order. Neither
+conversation displays the other one's question or answer, and both loading
+indicators clear after their respective requests finish.
+
 ## 12. Phase 6 — GitHub Actions Scheduler
 
 ### Step 29: Configure the refresh workflow

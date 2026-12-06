@@ -169,7 +169,12 @@ def test_failed_source_retains_last_known_good_chunks_as_stale(tmp_path: Path):
     assert stale_results[0]["status"] == "stale"
 
 
-def test_corpus_health_endpoint_reports_index_without_chunk_text(tmp_path, monkeypatch):
+@pytest.mark.parametrize("path", ["/health/corpus", "/api/corpus-health"])
+def test_corpus_health_endpoint_reports_index_without_chunk_text(
+    tmp_path,
+    monkeypatch,
+    path,
+):
     index_root = tmp_path / "index"
     refresh_corpus_index(
         index_root,
@@ -183,7 +188,7 @@ def test_corpus_health_endpoint_reports_index_without_chunk_text(tmp_path, monke
     )
 
     with TestClient(app) as client:
-        response = client.get("/health/corpus")
+        response = client.get(path)
 
     assert response.status_code == 200
     body = response.json()

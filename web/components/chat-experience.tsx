@@ -23,10 +23,101 @@ function BrandGlyph() {
       aria-hidden="true"
       focusable="false"
     >
-      <path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
-      <path d="M14 4v4h4" />
-      <path d="m8.5 14 2 2 4.5-4.5" />
+      <path d="M12 7.25C9.5 5.9 6.5 5.65 3.5 6.5v12c3-.85 6-.6 8.5.75 2.5-1.35 5.5-1.6 8.5-.75v-12c-3-.85-6-.6-8.5.75Z" />
+      <path d="M12 7.25v12M6.5 10c1.3-.2 2.5 0 3.5.5m4 0c1-.5 2.2-.7 3.5-.5M6.5 13c1.3-.2 2.5 0 3.5.5m4 0c1-.5 2.2-.7 3.5-.5" />
+      <path
+        d="m17 2.5 1 2.1 2.2 1-2.2 1-1 2.1-1-2.1-2.2-1 2.2-1 1-2.1Z"
+        fill="#8be0b6"
+        stroke="white"
+        strokeWidth="0.8"
+      />
     </svg>
+  );
+}
+
+function AnswerPathIllustration() {
+  return (
+    <aside className="answer-path-card" aria-labelledby="answer-path-title">
+      <div className="answer-path-heading">
+        <div>
+          <p className="answer-path-eyebrow">HOW IT WORKS</p>
+          <h2 id="answer-path-title">A clear path to the facts</h2>
+        </div>
+        <span className="answer-path-badge">
+          <span aria-hidden="true" />
+          Source-backed
+        </span>
+      </div>
+
+      <svg
+        className="answer-path-graphic"
+        viewBox="0 0 480 190"
+        role="img"
+        aria-labelledby="answer-path-svg-title answer-path-svg-description"
+      >
+        <title id="answer-path-svg-title">
+          How a fund question becomes a cited answer
+        </title>
+        <desc id="answer-path-svg-description">
+          Your question connects to curated HDFC scheme facts, then to an answer
+          with a source citation.
+        </desc>
+        <defs>
+          <linearGradient id="answer-path-line" x1="0" x2="1">
+            <stop offset="0" stopColor="#b9a8ff" />
+            <stop offset="1" stopColor="#6dcca5" />
+          </linearGradient>
+          <linearGradient id="answer-path-fill" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stopColor="#f2edff" />
+            <stop offset="1" stopColor="#e9f8f1" />
+          </linearGradient>
+        </defs>
+        <path
+          className="answer-path-connector"
+          d="M116 88 C145 88 146 55 176 55 H296 C327 55 327 88 358 88"
+        />
+        <path
+          className="answer-path-connector answer-path-connector-lower"
+          d="M116 96 C145 96 146 135 176 135 H296 C327 135 327 96 358 96"
+        />
+        <circle className="answer-path-spark" cx="153" cy="72" r="3" />
+        <circle className="answer-path-spark answer-path-spark-two" cx="327" cy="118" r="3" />
+
+        <g className="answer-path-node">
+          <rect x="13" y="58" width="104" height="68" rx="17" />
+          <circle className="answer-path-icon-disc" cx="36" cy="82" r="12" />
+          <path className="answer-path-icon" d="m41 87 7 7m-12-9a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" />
+          <text x="28" y="111">YOUR QUESTION</text>
+        </g>
+
+        <g className="answer-path-node answer-path-source">
+          <rect x="177" y="24" width="126" height="142" rx="19" />
+          <text className="answer-path-node-title" x="195" y="49">SCHEME FACTS</text>
+          <rect className="answer-path-fact" x="190" y="62" width="100" height="24" rx="8" />
+          <circle className="answer-path-fact-dot" cx="202" cy="74" r="3" />
+          <text x="211" y="77">Expense ratio</text>
+          <rect className="answer-path-fact" x="190" y="92" width="100" height="24" rx="8" />
+          <circle className="answer-path-fact-dot" cx="202" cy="104" r="3" />
+          <text x="211" y="107">Exit load</text>
+          <rect className="answer-path-fact" x="190" y="122" width="100" height="24" rx="8" />
+          <circle className="answer-path-fact-dot" cx="202" cy="134" r="3" />
+          <text x="211" y="137">SIP minimum</text>
+        </g>
+
+        <g className="answer-path-node">
+          <rect x="361" y="58" width="106" height="68" rx="17" />
+          <circle className="answer-path-icon-disc answer-path-icon-disc-green" cx="385" cy="82" r="12" />
+          <path className="answer-path-check" d="m380 82 4 4 7-8" />
+          <text x="376" y="111">CITED ANSWER</text>
+        </g>
+      </svg>
+
+      <div className="answer-path-footer">
+        <span>Curated scheme information</span>
+        <span className="answer-path-footer-dot" aria-hidden="true" />
+        <span>One clear, traceable reply</span>
+      </div>
+    </aside>
   );
 }
 
@@ -314,7 +405,10 @@ export function ChatExperience() {
         </div>
         <nav className="thread-list">
           {threads.length === 0 ? (
-            <p className="empty-history">Your conversations will appear here.</p>
+            <p className="empty-history">
+              <span aria-hidden="true">💬</span> Your conversations will appear
+              here.
+            </p>
           ) : (
             threads.map((thread) => (
               <div
@@ -395,23 +489,35 @@ export function ChatExperience() {
         <div className="conversation-area">
           {!activeThread || activeThread.messages.length === 0 ? (
             <section className="welcome-panel">
-              <div className="welcome-kicker">
-                <span className="kicker-line" />
-                FACTS, NOT FORECASTS
+              <div className="welcome-intro">
+                <div className="welcome-copy-column">
+                  <div className="welcome-kicker">
+                    <span aria-hidden="true">✦</span>
+                    <span className="kicker-line" />
+                    FACTS, NOT FORECASTS
+                  </div>
+                  <h1>
+                    Know the facts.
+                    <br />
+                    <span>Ask with confidence.</span>
+                  </h1>
+                  <p className="welcome-copy">
+                    Get clear answers about HDFC mutual fund schemes, grounded
+                    in curated sources—not guesswork.
+                  </p>
+                  <div className="welcome-trust-note">
+                    <span className="welcome-trust-icon" aria-hidden="true">
+                      ✓
+                    </span>
+                    Built for facts. Never investment advice.
+                  </div>
+                </div>
+                <AnswerPathIllustration />
               </div>
-              <h1>
-                Your fund questions,
-                <br />
-                <span>answered clearly.</span>
-              </h1>
-              <p className="welcome-copy">
-                Ask about published scheme facts. Every answer is source-backed
-                and kept focused.
-              </p>
 
               <div className="quick-prompts">
                 <div className="section-label">
-                  <span>EXPLORE A SCHEME</span>
+                  <span>🌿 EXPLORE A SCHEME</span>
                   <span className="section-rule" />
                 </div>
                 <div className="scheme-chips">
@@ -438,7 +544,7 @@ export function ChatExperience() {
 
               <div className="examples">
                 <div className="section-label">
-                  <span>OR TRY A QUESTION</span>
+                  <span>💡 OR TRY A QUESTION</span>
                   <span className="section-rule" />
                 </div>
                 {exampleQuestions.map((question) => (
@@ -467,7 +573,7 @@ export function ChatExperience() {
                   <article className={messageClass} key={message.id}>
                     {message.role === "assistant" && (
                       <div className="assistant-avatar" aria-hidden="true">
-                        <BrandGlyph />
+                        ✨
                       </div>
                     )}
                     <div className="message-content">
@@ -507,7 +613,7 @@ export function ChatExperience() {
               {activeThreadId && loadingThreadIds.has(activeThreadId) && (
                 <div className="loading-row" role="status" aria-live="polite">
                   <span className="assistant-avatar" aria-hidden="true">
-                    <BrandGlyph />
+                    ✨
                   </span>
                   <div className="loading-card">
                     <span className="loading-dots" aria-hidden="true">

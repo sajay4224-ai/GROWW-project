@@ -17,6 +17,7 @@ async def health() -> dict[str, str]:
 
 
 @router.get("/health/corpus", response_model=IndexHealth)
+@router.get("/api/corpus-health", response_model=IndexHealth)
 async def corpus_health() -> IndexHealth:
     allowlist = load_json(ROOT / "data/source_allowlist.json")
     store = IndexStore(get_settings().active_index_path, allowlist)
