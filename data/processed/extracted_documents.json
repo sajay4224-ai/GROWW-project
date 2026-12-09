@@ -1,0 +1,1622 @@
+{
+  "documents": [
+    {
+      "inspection": {
+        "canonical_source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+        "final_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+        "final_host": "groww.in",
+        "allowlist_result": true,
+        "document_checksum": "c119193aba40ddecd37c9e86b7bd33dbcc4efb3de3fb84ed58bd695b23df6e5a",
+        "title": "HDFC Mid Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "scheme_id": "hdfc-mid-cap-direct-growth",
+        "shared_scope": null,
+        "http_status": 200,
+        "content_type": "text/html",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 319,
+        "extracted_block_count": 8,
+        "headings": [
+          "HDFC Mid Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+          "Scheme facts"
+        ],
+        "paragraph_count": 0,
+        "list_count": 0,
+        "table_count": 0,
+        "publication_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "page_section_provenance": [],
+        "duplicate_boilerplate_indicators": [],
+        "replacement_character_count": 0,
+        "suspicious_repeated_text": [],
+        "ocr_noise_indicators": [],
+        "unusually_sparse_pages": [],
+        "tables": [],
+        "extraction_warnings": [
+          "Table header and row association requires review",
+          "Only requested scheme facts were retained; unrelated Groww sections were excluded"
+        ],
+        "review_status": "approved",
+        "review_reasons": [],
+        "scheme_fact_coverage": {
+          "expense_ratio": true,
+          "exit_load": true,
+          "minimum_sip": true,
+          "lock_in_period": true,
+          "riskometer": true,
+          "benchmark_index": true
+        }
+      },
+      "extraction": {
+        "canonical_source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+        "final_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+        "final_host": "groww.in",
+        "http_status": 200,
+        "content_type": "text/html",
+        "document_checksum": "c119193aba40ddecd37c9e86b7bd33dbcc4efb3de3fb84ed58bd695b23df6e5a",
+        "title": "HDFC Mid Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "scheme_id": "hdfc-mid-cap-direct-growth",
+        "shared_scope": null,
+        "publication_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 319,
+        "blocks": [
+          {
+            "kind": "heading",
+            "text": "HDFC Mid Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "page_number": null,
+            "heading_path": "HDFC Mid Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Scheme facts",
+            "page_number": null,
+            "heading_path": "HDFC Mid Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Expense Ratio: 0.73% (as of 2026-11-30)",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Exit Load: Exit load of 1% if redeemed within 1 year.",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Minimum Sip: \u20b9100",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Lock In Period: No lock-in duration reported",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Riskometer: Very High",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Benchmark Index: NIFTY Midcap 150 Total Return Index",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          }
+        ],
+        "tables": [],
+        "headings": [
+          "HDFC Mid Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+          "Scheme facts"
+        ],
+        "paragraph_count": 0,
+        "list_count": 0,
+        "table_count": 0,
+        "warnings": [
+          "Table header and row association requires review",
+          "Only requested scheme facts were retained; unrelated Groww sections were excluded"
+        ],
+        "expected_scheme_id": "hdfc-mid-cap-direct-growth",
+        "scheme_facts": {
+          "expense_ratio": {
+            "value": "0.73%",
+            "source_field": "mfServerSideData.historic_fund_expense",
+            "evidence": "expense_ratio=0.73; as_on_date=2026-11-30",
+            "as_of_date": "2026-11-30"
+          },
+          "exit_load": {
+            "value": "Exit load of 1% if redeemed within 1 year.",
+            "source_field": "mfServerSideData.exit_load",
+            "evidence": "Exit load of 1% if redeemed within 1 year.",
+            "as_of_date": null
+          },
+          "minimum_sip": {
+            "value": "\u20b9100",
+            "source_field": "mfServerSideData.min_sip_investment",
+            "evidence": "min_sip_investment=100",
+            "as_of_date": null
+          },
+          "lock_in_period": {
+            "value": "No lock-in duration reported",
+            "source_field": "mfServerSideData.lock_in",
+            "evidence": "years=null; months=null; days=null",
+            "as_of_date": null
+          },
+          "riskometer": {
+            "value": "Very High",
+            "source_field": "visible riskometer badge",
+            "evidence": "Very High Risk",
+            "as_of_date": null
+          },
+          "benchmark_index": {
+            "value": "NIFTY Midcap 150 Total Return Index",
+            "source_field": "mfServerSideData.benchmark_name",
+            "evidence": "NIFTY Midcap 150 Total Return Index",
+            "as_of_date": null
+          }
+        }
+      }
+    },
+    {
+      "inspection": {
+        "canonical_source_url": "https://www.amfiindia.com/",
+        "final_url": "https://www.amfiindia.com/",
+        "final_host": "www.amfiindia.com",
+        "allowlist_result": true,
+        "document_checksum": "e2b6b2329df379b3feb9754025e8f790133f4f53236106ede5c3a61ab32aae13",
+        "title": "AMFI | Association of Mutual Funds in India",
+        "document_type": "html",
+        "scheme_id": null,
+        "shared_scope": "shared educational scope",
+        "http_status": 200,
+        "content_type": "text/html",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 1177,
+        "extracted_block_count": 39,
+        "headings": [
+          "Your trusted source for mutual fund services and reliable information",
+          "Important Updates",
+          "Mutual Funds Made Simple: Your Pocket Guide to Understanding Mutual Funds",
+          "AMFI Crisil Factbook 2026",
+          "NISM-Series-V-D: Mutual Fund \u2013 Specialized Investment Fund (SIF) Distributors Certification Examination",
+          "Research & Information",
+          "Net Asset Value (NAV)",
+          "Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!"
+        ],
+        "paragraph_count": 14,
+        "list_count": 17,
+        "table_count": 0,
+        "publication_date": null,
+        "extraction_date": "2026-12-02",
+        "page_section_provenance": [],
+        "duplicate_boilerplate_indicators": [],
+        "replacement_character_count": 0,
+        "suspicious_repeated_text": [],
+        "ocr_noise_indicators": [],
+        "unusually_sparse_pages": [],
+        "tables": [],
+        "extraction_warnings": [],
+        "review_status": "approved",
+        "review_reasons": [],
+        "scheme_fact_coverage": {}
+      },
+      "extraction": {
+        "canonical_source_url": "https://www.amfiindia.com/",
+        "final_url": "https://www.amfiindia.com/",
+        "final_host": "www.amfiindia.com",
+        "http_status": 200,
+        "content_type": "text/html",
+        "document_checksum": "e2b6b2329df379b3feb9754025e8f790133f4f53236106ede5c3a61ab32aae13",
+        "title": "AMFI | Association of Mutual Funds in India",
+        "document_type": "html",
+        "scheme_id": null,
+        "shared_scope": "shared educational scope",
+        "publication_date": null,
+        "extraction_date": "2026-12-02",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 1177,
+        "blocks": [
+          {
+            "kind": "heading",
+            "text": "Your trusted source for mutual fund services and reliable information",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Important Updates",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Important Updates",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Mutual Funds Made Simple: Your Pocket Guide to Understanding Mutual Funds",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Important Updates > Mutual Funds Made Simple: Your Pocket Guide to Understanding Mutual Funds",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "AMFI Crisil Factbook 2026",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Important Updates > AMFI Crisil Factbook 2026",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "NISM-Series-V-D: Mutual Fund \u2013 Specialized Investment Fund (SIF) Distributors Certification Examination",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Important Updates > NISM-Series-V-D: Mutual Fund \u2013 Specialized Investment Fund (SIF) Distributors Certification Examination",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Research & Information",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Research & Information",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Access in-depth mutual fund research, industry insights, reports, and analytical tools to support informed investment decisions.",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Research & Information",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Net Asset Value (NAV)",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Net Asset Value (NAV)",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "NAV (Net Asset Value) is the per-unit market value of a mutual fund, showing the price at which investors buy or sell units.",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Net Asset Value (NAV)",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Investor",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Distributor",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Research & Information",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "About AMFI",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Contact Us",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Search",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Association of Mutual Funds in India",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "CIN- U65991MH1995NPL092062",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Know About AMFI",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "About AMFI",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Objectives",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Board of Directors",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "AMFI Executives",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Committees",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "View More",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Media",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Press Release",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "AMFI Publications",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "AMFI Mutual Fund Summit",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Gallery",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Videos",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Other Links",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Schedule of Investor Awareness Program",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "AMC Branches",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Locate a MF Distributor",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "SEBI",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Useful Links",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "View More",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "\u00a9 2025 AMFI. All Rights Reserved",
+            "page_number": null,
+            "heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+            "uncertain": false
+          }
+        ],
+        "tables": [],
+        "headings": [
+          "Your trusted source for mutual fund services and reliable information",
+          "Important Updates",
+          "Mutual Funds Made Simple: Your Pocket Guide to Understanding Mutual Funds",
+          "AMFI Crisil Factbook 2026",
+          "NISM-Series-V-D: Mutual Fund \u2013 Specialized Investment Fund (SIF) Distributors Certification Examination",
+          "Research & Information",
+          "Net Asset Value (NAV)",
+          "Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!"
+        ],
+        "paragraph_count": 14,
+        "list_count": 17,
+        "table_count": 0,
+        "warnings": [],
+        "expected_scheme_id": null,
+        "scheme_facts": {}
+      }
+    },
+    {
+      "inspection": {
+        "canonical_source_url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+        "final_url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+        "final_host": "investor.sebi.gov.in",
+        "allowlist_result": true,
+        "document_checksum": "2db5af04bfea5bc87db703a7fdcf8869c325c9b6dbbc10929c28bc7fcf6b8b65",
+        "title": ":: Topic of Interest | Consolidated Account Statement | SEBI Investor ::",
+        "document_type": "html",
+        "scheme_id": null,
+        "shared_scope": "shared educational scope",
+        "http_status": 200,
+        "content_type": "text/html",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 589,
+        "extracted_block_count": 9,
+        "headings": [
+          "Consolidated Account Statement",
+          "NSDL CAS - A consolidated view of assets held in demat accounts and Mutual Fund Folios",
+          "Consolidated Account Statement (CAS)"
+        ],
+        "paragraph_count": 3,
+        "list_count": 3,
+        "table_count": 0,
+        "publication_date": null,
+        "extraction_date": "2026-12-02",
+        "page_section_provenance": [],
+        "duplicate_boilerplate_indicators": [],
+        "replacement_character_count": 0,
+        "suspicious_repeated_text": [],
+        "ocr_noise_indicators": [],
+        "unusually_sparse_pages": [],
+        "tables": [],
+        "extraction_warnings": [],
+        "review_status": "approved",
+        "review_reasons": [],
+        "scheme_fact_coverage": {}
+      },
+      "extraction": {
+        "canonical_source_url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+        "final_url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+        "final_host": "investor.sebi.gov.in",
+        "http_status": 200,
+        "content_type": "text/html",
+        "document_checksum": "2db5af04bfea5bc87db703a7fdcf8869c325c9b6dbbc10929c28bc7fcf6b8b65",
+        "title": ":: Topic of Interest | Consolidated Account Statement | SEBI Investor ::",
+        "document_type": "html",
+        "scheme_id": null,
+        "shared_scope": "shared educational scope",
+        "publication_date": null,
+        "extraction_date": "2026-12-02",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 589,
+        "blocks": [
+          {
+            "kind": "list",
+            "text": "Home",
+            "page_number": null,
+            "heading_path": "",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Topic of Interest",
+            "page_number": null,
+            "heading_path": "",
+            "uncertain": false
+          },
+          {
+            "kind": "list",
+            "text": "Consolidated Account Statement",
+            "page_number": null,
+            "heading_path": "",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Consolidated Account Statement",
+            "page_number": null,
+            "heading_path": "Consolidated Account Statement",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Consolidated Account Statement (CAS) is a single/ combined account statement which shows the details of transactions made by an investor during a month across all Mutual Funds and also other securities held in their demat account(s).",
+            "page_number": null,
+            "heading_path": "Consolidated Account Statement",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "In order to get your CAS, you should update your PAN card number with your depository participant /stock broker.",
+            "page_number": null,
+            "heading_path": "Consolidated Account Statement",
+            "uncertain": false
+          },
+          {
+            "kind": "paragraph",
+            "text": "Please watch the videos on CAS: -",
+            "page_number": null,
+            "heading_path": "Consolidated Account Statement",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "NSDL CAS - A consolidated view of assets held in demat accounts and Mutual Fund Folios",
+            "page_number": null,
+            "heading_path": "Consolidated Account Statement > NSDL CAS - A consolidated view of assets held in demat accounts and Mutual Fund Folios",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Consolidated Account Statement (CAS)",
+            "page_number": null,
+            "heading_path": "Consolidated Account Statement > NSDL CAS - A consolidated view of assets held in demat accounts and Mutual Fund Folios > Consolidated Account Statement (CAS)",
+            "uncertain": false
+          }
+        ],
+        "tables": [],
+        "headings": [
+          "Consolidated Account Statement",
+          "NSDL CAS - A consolidated view of assets held in demat accounts and Mutual Fund Folios",
+          "Consolidated Account Statement (CAS)"
+        ],
+        "paragraph_count": 3,
+        "list_count": 3,
+        "table_count": 0,
+        "warnings": [],
+        "expected_scheme_id": null,
+        "scheme_facts": {}
+      }
+    },
+    {
+      "inspection": {
+        "canonical_source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+        "final_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+        "final_host": "groww.in",
+        "allowlist_result": true,
+        "document_checksum": "c9550e3ce60692ded3a871675d5f50840cbb19b4364418861870f3dd6b39a699",
+        "title": "HDFC Small Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "scheme_id": "hdfc-small-cap-direct-growth",
+        "shared_scope": null,
+        "http_status": 200,
+        "content_type": "text/html",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 320,
+        "extracted_block_count": 8,
+        "headings": [
+          "HDFC Small Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+          "Scheme facts"
+        ],
+        "paragraph_count": 0,
+        "list_count": 0,
+        "table_count": 0,
+        "publication_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "page_section_provenance": [],
+        "duplicate_boilerplate_indicators": [],
+        "replacement_character_count": 0,
+        "suspicious_repeated_text": [],
+        "ocr_noise_indicators": [],
+        "unusually_sparse_pages": [],
+        "tables": [],
+        "extraction_warnings": [
+          "Table header and row association requires review",
+          "Only requested scheme facts were retained; unrelated Groww sections were excluded"
+        ],
+        "review_status": "approved",
+        "review_reasons": [],
+        "scheme_fact_coverage": {
+          "expense_ratio": true,
+          "exit_load": true,
+          "minimum_sip": true,
+          "lock_in_period": true,
+          "riskometer": true,
+          "benchmark_index": true
+        }
+      },
+      "extraction": {
+        "canonical_source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+        "final_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+        "final_host": "groww.in",
+        "http_status": 200,
+        "content_type": "text/html",
+        "document_checksum": "c9550e3ce60692ded3a871675d5f50840cbb19b4364418861870f3dd6b39a699",
+        "title": "HDFC Small Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "scheme_id": "hdfc-small-cap-direct-growth",
+        "shared_scope": null,
+        "publication_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 320,
+        "blocks": [
+          {
+            "kind": "heading",
+            "text": "HDFC Small Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "page_number": null,
+            "heading_path": "HDFC Small Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Scheme facts",
+            "page_number": null,
+            "heading_path": "HDFC Small Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Expense Ratio: 0.79% (as of 2026-11-30)",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Exit Load: Exit load of 1% if redeemed within 1 year",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Minimum Sip: \u20b9100",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Lock In Period: No lock-in duration reported",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Riskometer: Very High",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Benchmark Index: BSE 250 SmallCap Total Return Index",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          }
+        ],
+        "tables": [],
+        "headings": [
+          "HDFC Small Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+          "Scheme facts"
+        ],
+        "paragraph_count": 0,
+        "list_count": 0,
+        "table_count": 0,
+        "warnings": [
+          "Table header and row association requires review",
+          "Only requested scheme facts were retained; unrelated Groww sections were excluded"
+        ],
+        "expected_scheme_id": "hdfc-small-cap-direct-growth",
+        "scheme_facts": {
+          "expense_ratio": {
+            "value": "0.79%",
+            "source_field": "mfServerSideData.historic_fund_expense",
+            "evidence": "expense_ratio=0.79; as_on_date=2026-11-30",
+            "as_of_date": "2026-11-30"
+          },
+          "exit_load": {
+            "value": "Exit load of 1% if redeemed within 1 year",
+            "source_field": "mfServerSideData.exit_load",
+            "evidence": "Exit load of 1% if redeemed within 1 year",
+            "as_of_date": null
+          },
+          "minimum_sip": {
+            "value": "\u20b9100",
+            "source_field": "mfServerSideData.min_sip_investment",
+            "evidence": "min_sip_investment=100",
+            "as_of_date": null
+          },
+          "lock_in_period": {
+            "value": "No lock-in duration reported",
+            "source_field": "mfServerSideData.lock_in",
+            "evidence": "years=null; months=null; days=null",
+            "as_of_date": null
+          },
+          "riskometer": {
+            "value": "Very High",
+            "source_field": "visible riskometer badge",
+            "evidence": "Very High Risk",
+            "as_of_date": null
+          },
+          "benchmark_index": {
+            "value": "BSE 250 SmallCap Total Return Index",
+            "source_field": "mfServerSideData.benchmark_name",
+            "evidence": "BSE 250 SmallCap Total Return Index",
+            "as_of_date": null
+          }
+        }
+      }
+    },
+    {
+      "inspection": {
+        "canonical_source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+        "final_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+        "final_host": "groww.in",
+        "allowlist_result": true,
+        "document_checksum": "65a7fb9e3592931748857b21a34e443ef21ad43f87f06beca3c3e29ceeea47a7",
+        "title": "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "scheme_id": "hdfc-large-cap-direct-growth",
+        "shared_scope": null,
+        "http_status": 200,
+        "content_type": "text/html",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 313,
+        "extracted_block_count": 8,
+        "headings": [
+          "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+          "Scheme facts"
+        ],
+        "paragraph_count": 0,
+        "list_count": 0,
+        "table_count": 0,
+        "publication_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "page_section_provenance": [],
+        "duplicate_boilerplate_indicators": [],
+        "replacement_character_count": 0,
+        "suspicious_repeated_text": [],
+        "ocr_noise_indicators": [],
+        "unusually_sparse_pages": [],
+        "tables": [],
+        "extraction_warnings": [
+          "Table header and row association requires review",
+          "Only requested scheme facts were retained; unrelated Groww sections were excluded"
+        ],
+        "review_status": "approved",
+        "review_reasons": [],
+        "scheme_fact_coverage": {
+          "expense_ratio": true,
+          "exit_load": true,
+          "minimum_sip": true,
+          "lock_in_period": true,
+          "riskometer": true,
+          "benchmark_index": true
+        }
+      },
+      "extraction": {
+        "canonical_source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+        "final_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+        "final_host": "groww.in",
+        "http_status": 200,
+        "content_type": "text/html",
+        "document_checksum": "65a7fb9e3592931748857b21a34e443ef21ad43f87f06beca3c3e29ceeea47a7",
+        "title": "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "scheme_id": "hdfc-large-cap-direct-growth",
+        "shared_scope": null,
+        "publication_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 313,
+        "blocks": [
+          {
+            "kind": "heading",
+            "text": "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "page_number": null,
+            "heading_path": "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Scheme facts",
+            "page_number": null,
+            "heading_path": "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Expense Ratio: 0.98% (as of 2026-11-30)",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Exit Load: Exit load of 1% if redeemed within 1 year",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Minimum Sip: \u20b9100",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Lock In Period: No lock-in duration reported",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Riskometer: Very High",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Benchmark Index: NIFTY 100 Total Return Index",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          }
+        ],
+        "tables": [],
+        "headings": [
+          "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+          "Scheme facts"
+        ],
+        "paragraph_count": 0,
+        "list_count": 0,
+        "table_count": 0,
+        "warnings": [
+          "Table header and row association requires review",
+          "Only requested scheme facts were retained; unrelated Groww sections were excluded"
+        ],
+        "expected_scheme_id": "hdfc-large-cap-direct-growth",
+        "scheme_facts": {
+          "expense_ratio": {
+            "value": "0.98%",
+            "source_field": "mfServerSideData.historic_fund_expense",
+            "evidence": "expense_ratio=0.98; as_on_date=2026-11-30",
+            "as_of_date": "2026-11-30"
+          },
+          "exit_load": {
+            "value": "Exit load of 1% if redeemed within 1 year",
+            "source_field": "mfServerSideData.exit_load",
+            "evidence": "Exit load of 1% if redeemed within 1 year",
+            "as_of_date": null
+          },
+          "minimum_sip": {
+            "value": "\u20b9100",
+            "source_field": "mfServerSideData.min_sip_investment",
+            "evidence": "min_sip_investment=100",
+            "as_of_date": null
+          },
+          "lock_in_period": {
+            "value": "No lock-in duration reported",
+            "source_field": "mfServerSideData.lock_in",
+            "evidence": "years=null; months=null; days=null",
+            "as_of_date": null
+          },
+          "riskometer": {
+            "value": "Very High",
+            "source_field": "visible riskometer badge",
+            "evidence": "Very High Risk",
+            "as_of_date": null
+          },
+          "benchmark_index": {
+            "value": "NIFTY 100 Total Return Index",
+            "source_field": "mfServerSideData.benchmark_name",
+            "evidence": "NIFTY 100 Total Return Index",
+            "as_of_date": null
+          }
+        }
+      }
+    },
+    {
+      "inspection": {
+        "canonical_source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+        "final_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+        "final_host": "groww.in",
+        "allowlist_result": true,
+        "document_checksum": "a514b65f4318ee2d6faa9e6e21a14f9fd5bd46d3dc0a1d79f8dfa0ba4c1b9600",
+        "title": "HDFC Silver ETF FoF Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "scheme_id": "hdfc-silver-etf-fof-direct-growth",
+        "shared_scope": null,
+        "http_status": 200,
+        "content_type": "text/html",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 312,
+        "extracted_block_count": 8,
+        "headings": [
+          "HDFC Silver ETF FoF Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+          "Scheme facts"
+        ],
+        "paragraph_count": 0,
+        "list_count": 0,
+        "table_count": 0,
+        "publication_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "page_section_provenance": [],
+        "duplicate_boilerplate_indicators": [],
+        "replacement_character_count": 0,
+        "suspicious_repeated_text": [],
+        "ocr_noise_indicators": [],
+        "unusually_sparse_pages": [],
+        "tables": [],
+        "extraction_warnings": [
+          "Only requested scheme facts were retained; unrelated Groww sections were excluded"
+        ],
+        "review_status": "approved",
+        "review_reasons": [],
+        "scheme_fact_coverage": {
+          "expense_ratio": true,
+          "exit_load": true,
+          "minimum_sip": true,
+          "lock_in_period": true,
+          "riskometer": true,
+          "benchmark_index": true
+        }
+      },
+      "extraction": {
+        "canonical_source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+        "final_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+        "final_host": "groww.in",
+        "http_status": 200,
+        "content_type": "text/html",
+        "document_checksum": "a514b65f4318ee2d6faa9e6e21a14f9fd5bd46d3dc0a1d79f8dfa0ba4c1b9600",
+        "title": "HDFC Silver ETF FoF Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "scheme_id": "hdfc-silver-etf-fof-direct-growth",
+        "shared_scope": null,
+        "publication_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 312,
+        "blocks": [
+          {
+            "kind": "heading",
+            "text": "HDFC Silver ETF FoF Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "page_number": null,
+            "heading_path": "HDFC Silver ETF FoF Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Scheme facts",
+            "page_number": null,
+            "heading_path": "HDFC Silver ETF FoF Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Expense Ratio: 0.22% (as of 2026-11-30)",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Exit Load: Exit load of 1%, if redeemed within 15 days.",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Minimum Sip: \u20b9100",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Lock In Period: No lock-in duration reported",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Riskometer: Very High",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Benchmark Index: Domestic Price of Silver",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          }
+        ],
+        "tables": [],
+        "headings": [
+          "HDFC Silver ETF FoF Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+          "Scheme facts"
+        ],
+        "paragraph_count": 0,
+        "list_count": 0,
+        "table_count": 0,
+        "warnings": [
+          "Only requested scheme facts were retained; unrelated Groww sections were excluded"
+        ],
+        "expected_scheme_id": "hdfc-silver-etf-fof-direct-growth",
+        "scheme_facts": {
+          "expense_ratio": {
+            "value": "0.22%",
+            "source_field": "mfServerSideData.historic_fund_expense",
+            "evidence": "expense_ratio=0.22; as_on_date=2026-11-30",
+            "as_of_date": "2026-11-30"
+          },
+          "exit_load": {
+            "value": "Exit load of 1%, if redeemed within 15 days.",
+            "source_field": "mfServerSideData.exit_load",
+            "evidence": "Exit load of 1%, if redeemed within 15 days.",
+            "as_of_date": null
+          },
+          "minimum_sip": {
+            "value": "\u20b9100",
+            "source_field": "mfServerSideData.min_sip_investment",
+            "evidence": "min_sip_investment=100",
+            "as_of_date": null
+          },
+          "lock_in_period": {
+            "value": "No lock-in duration reported",
+            "source_field": "mfServerSideData.lock_in",
+            "evidence": "years=null; months=null; days=null",
+            "as_of_date": null
+          },
+          "riskometer": {
+            "value": "Very High",
+            "source_field": "visible riskometer badge",
+            "evidence": "Very High Risk",
+            "as_of_date": null
+          },
+          "benchmark_index": {
+            "value": "Domestic Price of Silver",
+            "source_field": "mfServerSideData.benchmark_name",
+            "evidence": "Domestic Price of Silver",
+            "as_of_date": null
+          }
+        }
+      }
+    },
+    {
+      "inspection": {
+        "canonical_source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+        "final_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+        "final_host": "groww.in",
+        "allowlist_result": true,
+        "document_checksum": "9272f68bb6229b3264da7b79ef916fb4e5cd187172249460a595d506ef00ec35",
+        "title": "HDFC Multi Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "scheme_id": "hdfc-multi-cap-direct-growth",
+        "shared_scope": null,
+        "http_status": 200,
+        "content_type": "text/html",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 332,
+        "extracted_block_count": 8,
+        "headings": [
+          "HDFC Multi Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+          "Scheme facts"
+        ],
+        "paragraph_count": 0,
+        "list_count": 0,
+        "table_count": 0,
+        "publication_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "page_section_provenance": [],
+        "duplicate_boilerplate_indicators": [],
+        "replacement_character_count": 0,
+        "suspicious_repeated_text": [],
+        "ocr_noise_indicators": [],
+        "unusually_sparse_pages": [],
+        "tables": [],
+        "extraction_warnings": [
+          "Table header and row association requires review",
+          "Only requested scheme facts were retained; unrelated Groww sections were excluded"
+        ],
+        "review_status": "approved",
+        "review_reasons": [],
+        "scheme_fact_coverage": {
+          "expense_ratio": true,
+          "exit_load": true,
+          "minimum_sip": true,
+          "lock_in_period": true,
+          "riskometer": true,
+          "benchmark_index": true
+        }
+      },
+      "extraction": {
+        "canonical_source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+        "final_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+        "final_host": "groww.in",
+        "http_status": 200,
+        "content_type": "text/html",
+        "document_checksum": "9272f68bb6229b3264da7b79ef916fb4e5cd187172249460a595d506ef00ec35",
+        "title": "HDFC Multi Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "scheme_id": "hdfc-multi-cap-direct-growth",
+        "shared_scope": null,
+        "publication_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "pdf_page_count": null,
+        "extracted_page_count": 1,
+        "empty_page_count": 0,
+        "total_text_length": 332,
+        "blocks": [
+          {
+            "kind": "heading",
+            "text": "HDFC Multi Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "page_number": null,
+            "heading_path": "HDFC Multi Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "uncertain": false
+          },
+          {
+            "kind": "heading",
+            "text": "Scheme facts",
+            "page_number": null,
+            "heading_path": "HDFC Multi Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Expense Ratio: 0.94% (as of 2026-11-30)",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Exit Load: Exit load of 1% if redeemed within 1 year.",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Minimum Sip: \u20b9100",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Lock In Period: No lock-in duration reported",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Riskometer: Very High",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          },
+          {
+            "kind": "scheme_fact",
+            "text": "Benchmark Index: Nifty 500 Multicap 50:25:25 Total Return Index",
+            "page_number": null,
+            "heading_path": "Scheme facts",
+            "uncertain": false
+          }
+        ],
+        "tables": [],
+        "headings": [
+          "HDFC Multi Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+          "Scheme facts"
+        ],
+        "paragraph_count": 0,
+        "list_count": 0,
+        "table_count": 0,
+        "warnings": [
+          "Table header and row association requires review",
+          "Only requested scheme facts were retained; unrelated Groww sections were excluded"
+        ],
+        "expected_scheme_id": "hdfc-multi-cap-direct-growth",
+        "scheme_facts": {
+          "expense_ratio": {
+            "value": "0.94%",
+            "source_field": "mfServerSideData.historic_fund_expense",
+            "evidence": "expense_ratio=0.94; as_on_date=2026-11-30",
+            "as_of_date": "2026-11-30"
+          },
+          "exit_load": {
+            "value": "Exit load of 1% if redeemed within 1 year.",
+            "source_field": "mfServerSideData.exit_load",
+            "evidence": "Exit load of 1% if redeemed within 1 year.",
+            "as_of_date": null
+          },
+          "minimum_sip": {
+            "value": "\u20b9100",
+            "source_field": "mfServerSideData.min_sip_investment",
+            "evidence": "min_sip_investment=100",
+            "as_of_date": null
+          },
+          "lock_in_period": {
+            "value": "No lock-in duration reported",
+            "source_field": "mfServerSideData.lock_in",
+            "evidence": "years=null; months=null; days=null",
+            "as_of_date": null
+          },
+          "riskometer": {
+            "value": "Very High",
+            "source_field": "visible riskometer badge",
+            "evidence": "Very High Risk",
+            "as_of_date": null
+          },
+          "benchmark_index": {
+            "value": "Nifty 500 Multicap 50:25:25 Total Return Index",
+            "source_field": "mfServerSideData.benchmark_name",
+            "evidence": "Nifty 500 Multicap 50:25:25 Total Return Index",
+            "as_of_date": null
+          }
+        }
+      }
+    }
+  ],
+  "scheme_source_checks": [
+    {
+      "scheme_id": "hdfc-mid-cap-direct-growth",
+      "canonical_name": "HDFC Mid-Cap Fund - Direct Growth",
+      "review_status": "approved",
+      "source_scope": "scheme-specific Groww facts with AMFI/SEBI supporting sources",
+      "required_fact_fields": [
+        "expense_ratio",
+        "exit_load",
+        "minimum_sip",
+        "lock_in_period",
+        "riskometer",
+        "benchmark_index"
+      ],
+      "fact_coverage": {
+        "expense_ratio": true,
+        "exit_load": true,
+        "minimum_sip": true,
+        "lock_in_period": true,
+        "riskometer": true,
+        "benchmark_index": true
+      },
+      "missing_fact_fields": [],
+      "scheme_identity_matches": true,
+      "supporting_sources_status": "approved",
+      "sources": [
+        {
+          "type": "groww_scheme_page",
+          "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": "HDFC Mid Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio"
+        },
+        {
+          "type": "amfi",
+          "url": "https://www.amfiindia.com/",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": "AMFI | Association of Mutual Funds in India"
+        },
+        {
+          "type": "sebi",
+          "url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": ":: Topic of Interest | Consolidated Account Statement | SEBI Investor ::"
+        }
+      ]
+    },
+    {
+      "scheme_id": "hdfc-small-cap-direct-growth",
+      "canonical_name": "HDFC Small-Cap Fund - Direct Growth",
+      "review_status": "approved",
+      "source_scope": "scheme-specific Groww facts with AMFI/SEBI supporting sources",
+      "required_fact_fields": [
+        "expense_ratio",
+        "exit_load",
+        "minimum_sip",
+        "lock_in_period",
+        "riskometer",
+        "benchmark_index"
+      ],
+      "fact_coverage": {
+        "expense_ratio": true,
+        "exit_load": true,
+        "minimum_sip": true,
+        "lock_in_period": true,
+        "riskometer": true,
+        "benchmark_index": true
+      },
+      "missing_fact_fields": [],
+      "scheme_identity_matches": true,
+      "supporting_sources_status": "approved",
+      "sources": [
+        {
+          "type": "groww_scheme_page",
+          "url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": "HDFC Small Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio"
+        },
+        {
+          "type": "amfi",
+          "url": "https://www.amfiindia.com/",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": "AMFI | Association of Mutual Funds in India"
+        },
+        {
+          "type": "sebi",
+          "url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": ":: Topic of Interest | Consolidated Account Statement | SEBI Investor ::"
+        }
+      ]
+    },
+    {
+      "scheme_id": "hdfc-large-cap-direct-growth",
+      "canonical_name": "HDFC Large-Cap Fund - Direct Growth",
+      "review_status": "approved",
+      "source_scope": "scheme-specific Groww facts with AMFI/SEBI supporting sources",
+      "required_fact_fields": [
+        "expense_ratio",
+        "exit_load",
+        "minimum_sip",
+        "lock_in_period",
+        "riskometer",
+        "benchmark_index"
+      ],
+      "fact_coverage": {
+        "expense_ratio": true,
+        "exit_load": true,
+        "minimum_sip": true,
+        "lock_in_period": true,
+        "riskometer": true,
+        "benchmark_index": true
+      },
+      "missing_fact_fields": [],
+      "scheme_identity_matches": true,
+      "supporting_sources_status": "approved",
+      "sources": [
+        {
+          "type": "groww_scheme_page",
+          "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio"
+        },
+        {
+          "type": "amfi",
+          "url": "https://www.amfiindia.com/",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": "AMFI | Association of Mutual Funds in India"
+        },
+        {
+          "type": "sebi",
+          "url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": ":: Topic of Interest | Consolidated Account Statement | SEBI Investor ::"
+        }
+      ]
+    },
+    {
+      "scheme_id": "hdfc-silver-etf-fof-direct-growth",
+      "canonical_name": "HDFC Silver ETF Fund of Fund - Direct Growth",
+      "review_status": "approved",
+      "source_scope": "scheme-specific Groww facts with AMFI/SEBI supporting sources",
+      "required_fact_fields": [
+        "expense_ratio",
+        "exit_load",
+        "minimum_sip",
+        "lock_in_period",
+        "riskometer",
+        "benchmark_index"
+      ],
+      "fact_coverage": {
+        "expense_ratio": true,
+        "exit_load": true,
+        "minimum_sip": true,
+        "lock_in_period": true,
+        "riskometer": true,
+        "benchmark_index": true
+      },
+      "missing_fact_fields": [],
+      "scheme_identity_matches": true,
+      "supporting_sources_status": "approved",
+      "sources": [
+        {
+          "type": "groww_scheme_page",
+          "url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": "HDFC Silver ETF FoF Direct Growth - NAV, Mutual Fund Performance & Portfolio"
+        },
+        {
+          "type": "amfi",
+          "url": "https://www.amfiindia.com/",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": "AMFI | Association of Mutual Funds in India"
+        },
+        {
+          "type": "sebi",
+          "url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": ":: Topic of Interest | Consolidated Account Statement | SEBI Investor ::"
+        }
+      ]
+    },
+    {
+      "scheme_id": "hdfc-multi-cap-direct-growth",
+      "canonical_name": "HDFC Multi-Cap Fund - Direct Growth",
+      "review_status": "approved",
+      "source_scope": "scheme-specific Groww facts with AMFI/SEBI supporting sources",
+      "required_fact_fields": [
+        "expense_ratio",
+        "exit_load",
+        "minimum_sip",
+        "lock_in_period",
+        "riskometer",
+        "benchmark_index"
+      ],
+      "fact_coverage": {
+        "expense_ratio": true,
+        "exit_load": true,
+        "minimum_sip": true,
+        "lock_in_period": true,
+        "riskometer": true,
+        "benchmark_index": true
+      },
+      "missing_fact_fields": [],
+      "scheme_identity_matches": true,
+      "supporting_sources_status": "approved",
+      "sources": [
+        {
+          "type": "groww_scheme_page",
+          "url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": "HDFC Multi Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio"
+        },
+        {
+          "type": "amfi",
+          "url": "https://www.amfiindia.com/",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": "AMFI | Association of Mutual Funds in India"
+        },
+        {
+          "type": "sebi",
+          "url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+          "allowlist_result": true,
+          "document_review_status": "approved",
+          "document_title": ":: Topic of Interest | Consolidated Account Statement | SEBI Investor ::"
+        }
+      ]
+    }
+  ],
+  "step_7_1_status": "approved"
+}

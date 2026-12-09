@@ -1,0 +1,308 @@
+{
+  "index_version": "59e1e2d62ba97ad3",
+  "token_count_mode": "wordpiece_estimate",
+  "summary": {
+    "index_version": "59e1e2d62ba97ad3",
+    "token_count_mode": "wordpiece_estimate",
+    "documents_chunked": 7,
+    "extracted_blocks": 88,
+    "accepted_chunks": 10,
+    "duplicate_chunks": 0,
+    "rejected_chunks": 0,
+    "oversized_atomic_chunks": 0
+  },
+  "documents": [
+    {
+      "document_id": "77eec9e53376b86f914316d783f51503",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "extracted_block_count": 8,
+      "accepted_chunk_count": 1,
+      "duplicate_chunk_count": 0,
+      "rejected_chunk_count": 0,
+      "oversized_atomic_chunk_count": 0,
+      "rejection_reasons": []
+    },
+    {
+      "document_id": "dcc4a55cd9034cd9a70753cc50c7dd48",
+      "source_url": "https://www.amfiindia.com/",
+      "extracted_block_count": 39,
+      "accepted_chunk_count": 3,
+      "duplicate_chunk_count": 0,
+      "rejected_chunk_count": 0,
+      "oversized_atomic_chunk_count": 0,
+      "rejection_reasons": []
+    },
+    {
+      "document_id": "53186645dc835f77a1426866d07a9a56",
+      "source_url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+      "extracted_block_count": 9,
+      "accepted_chunk_count": 2,
+      "duplicate_chunk_count": 0,
+      "rejected_chunk_count": 0,
+      "oversized_atomic_chunk_count": 0,
+      "rejection_reasons": []
+    },
+    {
+      "document_id": "18b21da5d71247787463b0298f883103",
+      "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+      "extracted_block_count": 8,
+      "accepted_chunk_count": 1,
+      "duplicate_chunk_count": 0,
+      "rejected_chunk_count": 0,
+      "oversized_atomic_chunk_count": 0,
+      "rejection_reasons": []
+    },
+    {
+      "document_id": "3d7ee6092c8f854e86fad15822f7477d",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "extracted_block_count": 8,
+      "accepted_chunk_count": 1,
+      "duplicate_chunk_count": 0,
+      "rejected_chunk_count": 0,
+      "oversized_atomic_chunk_count": 0,
+      "rejection_reasons": []
+    },
+    {
+      "document_id": "a7736d7fdf78f6e8485c4a74f2e62306",
+      "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+      "extracted_block_count": 8,
+      "accepted_chunk_count": 1,
+      "duplicate_chunk_count": 0,
+      "rejected_chunk_count": 0,
+      "oversized_atomic_chunk_count": 0,
+      "rejection_reasons": []
+    },
+    {
+      "document_id": "faec8fc63cf66ada80ae9c0dca183d0f",
+      "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+      "extracted_block_count": 8,
+      "accepted_chunk_count": 1,
+      "duplicate_chunk_count": 0,
+      "rejected_chunk_count": 0,
+      "oversized_atomic_chunk_count": 0,
+      "rejection_reasons": []
+    }
+  ],
+  "chunks": [
+    {
+      "text": "Expense Ratio: 0.73% (as of 2026-11-30)\nExit Load: Exit load of 1% if redeemed within 1 year.\nMinimum Sip: \u20b9100\nLock In Period: No lock-in duration reported\nRiskometer: Very High\nBenchmark Index: NIFTY Midcap 150 Total Return Index",
+      "embedding_text": "Scheme: HDFC Mid-Cap Fund - Direct Growth\nDocument: HDFC Mid Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio | Type: html\nSection: Scheme facts | Effective/published: 2026-11-30\nContent: Expense Ratio: 0.73% (as of 2026-11-30)\nExit Load: Exit load of 1% if redeemed within 1 year.\nMinimum Sip: \u20b9100\nLock In Period: No lock-in duration reported\nRiskometer: Very High\nBenchmark Index: NIFTY Midcap 150 Total Return Index",
+      "metadata": {
+        "chunk_id": "f659b913616bd4ffe4c4984a3dec5efbeba4e2e3345f17ee0676e4a310afc9bb",
+        "document_id": "77eec9e53376b86f914316d783f51503",
+        "scheme_id": "hdfc-mid-cap-direct-growth",
+        "canonical_scheme_name": "HDFC Mid-Cap Fund - Direct Growth",
+        "shared_scope": null,
+        "document_title": "HDFC Mid Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+        "publication_date": "2026-11-30",
+        "effective_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "section_heading_path": "Scheme facts",
+        "page_number": null,
+        "chunk_sequence": 1,
+        "content_checksum": "703dfe579befb647d1485edf3393c674dc8dd87c2a838f01aa55ecfb16c394d3",
+        "index_version": "59e1e2d62ba97ad3"
+      }
+    },
+    {
+      "text": "Access in-depth mutual fund research, industry insights, reports, and analytical tools to support informed investment decisions.",
+      "embedding_text": "Scheme: shared educational scope\nDocument: AMFI | Association of Mutual Funds in India | Type: html\nSection: Your trusted source for mutual fund services and reliable information > Research & Information | Effective/published: unknown\nContent: Access in-depth mutual fund research, industry insights, reports, and analytical tools to support informed investment decisions.",
+      "metadata": {
+        "chunk_id": "9669512c3932a701bfa0016b011524c394b27c5a955aca53af4191ac59e3be0b",
+        "document_id": "dcc4a55cd9034cd9a70753cc50c7dd48",
+        "scheme_id": null,
+        "canonical_scheme_name": null,
+        "shared_scope": "shared educational scope",
+        "document_title": "AMFI | Association of Mutual Funds in India",
+        "document_type": "html",
+        "source_url": "https://www.amfiindia.com/",
+        "publication_date": null,
+        "effective_date": null,
+        "extraction_date": "2026-12-02",
+        "section_heading_path": "Your trusted source for mutual fund services and reliable information > Research & Information",
+        "page_number": null,
+        "chunk_sequence": 1,
+        "content_checksum": "037bbfc00acef54acd674d6e33b3f226d409875f2983daf68d1cff51b3af92f8",
+        "index_version": "59e1e2d62ba97ad3"
+      }
+    },
+    {
+      "text": "NAV (Net Asset Value) is the per-unit market value of a mutual fund, showing the price at which investors buy or sell units.",
+      "embedding_text": "Scheme: shared educational scope\nDocument: AMFI | Association of Mutual Funds in India | Type: html\nSection: Your trusted source for mutual fund services and reliable information > Net Asset Value (NAV) | Effective/published: unknown\nContent: NAV (Net Asset Value) is the per-unit market value of a mutual fund, showing the price at which investors buy or sell units.",
+      "metadata": {
+        "chunk_id": "bc9914ea286e72ed2b87588d5829e8cdcb056dcdee540ed5a98433022855f5a7",
+        "document_id": "dcc4a55cd9034cd9a70753cc50c7dd48",
+        "scheme_id": null,
+        "canonical_scheme_name": null,
+        "shared_scope": "shared educational scope",
+        "document_title": "AMFI | Association of Mutual Funds in India",
+        "document_type": "html",
+        "source_url": "https://www.amfiindia.com/",
+        "publication_date": null,
+        "effective_date": null,
+        "extraction_date": "2026-12-02",
+        "section_heading_path": "Your trusted source for mutual fund services and reliable information > Net Asset Value (NAV)",
+        "page_number": null,
+        "chunk_sequence": 2,
+        "content_checksum": "da55905d6f87bb0bb26a528f96860a7ed9ebf33debc5270d140997997d3e2c53",
+        "index_version": "59e1e2d62ba97ad3"
+      }
+    },
+    {
+      "text": "Investor\nDistributor\nResearch & Information\nAbout AMFI\nContact Us\nSearch\nAssociation of Mutual Funds in India\nCIN- U65991MH1995NPL092062\nKnow About AMFI\n- About AMFI\n- Objectives\n- Board of Directors\n- AMFI Executives\n- Committees\n- View More\nMedia\n- Press Release\n- AMFI Publications\n- AMFI Mutual Fund Summit\n- Gallery\n- Videos\nOther Links\n- Schedule of Investor Awareness Program\n- AMC Branches\n- Locate a MF Distributor\n- SEBI\n- Useful Links\n- View More\n\u00a9 2025 AMFI. All Rights Reserved",
+      "embedding_text": "Scheme: shared educational scope\nDocument: AMFI | Association of Mutual Funds in India | Type: html\nSection: Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly! | Effective/published: unknown\nContent: Investor\nDistributor\nResearch & Information\nAbout AMFI\nContact Us\nSearch\nAssociation of Mutual Funds in India\nCIN- U65991MH1995NPL092062\nKnow About AMFI\n- About AMFI\n- Objectives\n- Board of Directors\n- AMFI Executives\n- Committees\n- View More\nMedia\n- Press Release\n- AMFI Publications\n- AMFI Mutual Fund Summit\n- Gallery\n- Videos\nOther Links\n- Schedule of Investor Awareness Program\n- AMC Branches\n- Locate a MF Distributor\n- SEBI\n- Useful Links\n- View More\n\u00a9 2025 AMFI. All Rights Reserved",
+      "metadata": {
+        "chunk_id": "7436a227677eb433bbbf77e9f748b4d995e628356a33f1be44676d8e8becb228",
+        "document_id": "dcc4a55cd9034cd9a70753cc50c7dd48",
+        "scheme_id": null,
+        "canonical_scheme_name": null,
+        "shared_scope": "shared educational scope",
+        "document_title": "AMFI | Association of Mutual Funds in India",
+        "document_type": "html",
+        "source_url": "https://www.amfiindia.com/",
+        "publication_date": null,
+        "effective_date": null,
+        "extraction_date": "2026-12-02",
+        "section_heading_path": "Your trusted source for mutual fund services and reliable information > Dive into the world of smart investing at \"Mutual Funds Sahi Hai\"\u2014your guide to making informed financial decisions effortlessly!",
+        "page_number": null,
+        "chunk_sequence": 3,
+        "content_checksum": "cc0f258285e053b1822ce449d1dd5cc107105ddcced22cb09e55662cddcd1624",
+        "index_version": "59e1e2d62ba97ad3"
+      }
+    },
+    {
+      "text": "- Home\n- Topic of Interest\n- Consolidated Account Statement",
+      "embedding_text": "Scheme: shared educational scope\nDocument: :: Topic of Interest | Consolidated Account Statement | SEBI Investor :: | Type: html\nSection: Unsectioned | Effective/published: unknown\nContent: - Home\n- Topic of Interest\n- Consolidated Account Statement",
+      "metadata": {
+        "chunk_id": "716b867b4e9eeada57bdf99c82fa72b4daff9c1dedcae2ecd0af1da526f329dc",
+        "document_id": "53186645dc835f77a1426866d07a9a56",
+        "scheme_id": null,
+        "canonical_scheme_name": null,
+        "shared_scope": "shared educational scope",
+        "document_title": ":: Topic of Interest | Consolidated Account Statement | SEBI Investor ::",
+        "document_type": "html",
+        "source_url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+        "publication_date": null,
+        "effective_date": null,
+        "extraction_date": "2026-12-02",
+        "section_heading_path": "Unsectioned",
+        "page_number": null,
+        "chunk_sequence": 1,
+        "content_checksum": "91f440e2487433d36bfb6ebf444e69f5e3b3c4286635f7c2f0a0d89754567456",
+        "index_version": "59e1e2d62ba97ad3"
+      }
+    },
+    {
+      "text": "Consolidated Account Statement (CAS) is a single/ combined account statement which shows the details of transactions made by an investor during a month across all Mutual Funds and also other securities held in their demat account(s).\nIn order to get your CAS, you should update your PAN card number with your depository participant /stock broker.\nPlease watch the videos on CAS: -",
+      "embedding_text": "Scheme: shared educational scope\nDocument: :: Topic of Interest | Consolidated Account Statement | SEBI Investor :: | Type: html\nSection: Consolidated Account Statement | Effective/published: unknown\nContent: Consolidated Account Statement (CAS) is a single/ combined account statement which shows the details of transactions made by an investor during a month across all Mutual Funds and also other securities held in their demat account(s).\nIn order to get your CAS, you should update your PAN card number with your depository participant /stock broker.\nPlease watch the videos on CAS: -",
+      "metadata": {
+        "chunk_id": "521d28f4a710674b16accdc40bde451b1619d8e416fe7fa7fed713b34e3b0c6b",
+        "document_id": "53186645dc835f77a1426866d07a9a56",
+        "scheme_id": null,
+        "canonical_scheme_name": null,
+        "shared_scope": "shared educational scope",
+        "document_title": ":: Topic of Interest | Consolidated Account Statement | SEBI Investor ::",
+        "document_type": "html",
+        "source_url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+        "publication_date": null,
+        "effective_date": null,
+        "extraction_date": "2026-12-02",
+        "section_heading_path": "Consolidated Account Statement",
+        "page_number": null,
+        "chunk_sequence": 2,
+        "content_checksum": "c627a3f0e49066a66dd5509a32e4f2514670ab208aee49b7a2d9bce6467338d7",
+        "index_version": "59e1e2d62ba97ad3"
+      }
+    },
+    {
+      "text": "Expense Ratio: 0.79% (as of 2026-11-30)\nExit Load: Exit load of 1% if redeemed within 1 year\nMinimum Sip: \u20b9100\nLock In Period: No lock-in duration reported\nRiskometer: Very High\nBenchmark Index: BSE 250 SmallCap Total Return Index",
+      "embedding_text": "Scheme: HDFC Small-Cap Fund - Direct Growth\nDocument: HDFC Small Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio | Type: html\nSection: Scheme facts | Effective/published: 2026-11-30\nContent: Expense Ratio: 0.79% (as of 2026-11-30)\nExit Load: Exit load of 1% if redeemed within 1 year\nMinimum Sip: \u20b9100\nLock In Period: No lock-in duration reported\nRiskometer: Very High\nBenchmark Index: BSE 250 SmallCap Total Return Index",
+      "metadata": {
+        "chunk_id": "da96e93936d33c87fbb0a530852836ca8f94cbd8a4ef7aa4d1e9863847d8d190",
+        "document_id": "18b21da5d71247787463b0298f883103",
+        "scheme_id": "hdfc-small-cap-direct-growth",
+        "canonical_scheme_name": "HDFC Small-Cap Fund - Direct Growth",
+        "shared_scope": null,
+        "document_title": "HDFC Small Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+        "publication_date": "2026-11-30",
+        "effective_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "section_heading_path": "Scheme facts",
+        "page_number": null,
+        "chunk_sequence": 1,
+        "content_checksum": "9df2b900646fe81b40ec034e263b79f21062e2c1f216a962a22e03da8251b0c2",
+        "index_version": "59e1e2d62ba97ad3"
+      }
+    },
+    {
+      "text": "Expense Ratio: 0.98% (as of 2026-11-30)\nExit Load: Exit load of 1% if redeemed within 1 year\nMinimum Sip: \u20b9100\nLock In Period: No lock-in duration reported\nRiskometer: Very High\nBenchmark Index: NIFTY 100 Total Return Index",
+      "embedding_text": "Scheme: HDFC Large-Cap Fund - Direct Growth\nDocument: HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio | Type: html\nSection: Scheme facts | Effective/published: 2026-11-30\nContent: Expense Ratio: 0.98% (as of 2026-11-30)\nExit Load: Exit load of 1% if redeemed within 1 year\nMinimum Sip: \u20b9100\nLock In Period: No lock-in duration reported\nRiskometer: Very High\nBenchmark Index: NIFTY 100 Total Return Index",
+      "metadata": {
+        "chunk_id": "dad76bd7af96dc82a75484e33223eb3a6ed3a63915db38ea2ff5ca03958f9d64",
+        "document_id": "3d7ee6092c8f854e86fad15822f7477d",
+        "scheme_id": "hdfc-large-cap-direct-growth",
+        "canonical_scheme_name": "HDFC Large-Cap Fund - Direct Growth",
+        "shared_scope": null,
+        "document_title": "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+        "publication_date": "2026-11-30",
+        "effective_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "section_heading_path": "Scheme facts",
+        "page_number": null,
+        "chunk_sequence": 1,
+        "content_checksum": "079e910cd7bb432db80d56d2ef90f4a3aab0ccecc2292f40eb315ba671de48df",
+        "index_version": "59e1e2d62ba97ad3"
+      }
+    },
+    {
+      "text": "Expense Ratio: 0.22% (as of 2026-11-30)\nExit Load: Exit load of 1%, if redeemed within 15 days.\nMinimum Sip: \u20b9100\nLock In Period: No lock-in duration reported\nRiskometer: Very High\nBenchmark Index: Domestic Price of Silver",
+      "embedding_text": "Scheme: HDFC Silver ETF Fund of Fund - Direct Growth\nDocument: HDFC Silver ETF FoF Direct Growth - NAV, Mutual Fund Performance & Portfolio | Type: html\nSection: Scheme facts | Effective/published: 2026-11-30\nContent: Expense Ratio: 0.22% (as of 2026-11-30)\nExit Load: Exit load of 1%, if redeemed within 15 days.\nMinimum Sip: \u20b9100\nLock In Period: No lock-in duration reported\nRiskometer: Very High\nBenchmark Index: Domestic Price of Silver",
+      "metadata": {
+        "chunk_id": "d08871f32205d7b6104b71732d0bcbf35a74358f8e2d448971aecc9ba0365a98",
+        "document_id": "a7736d7fdf78f6e8485c4a74f2e62306",
+        "scheme_id": "hdfc-silver-etf-fof-direct-growth",
+        "canonical_scheme_name": "HDFC Silver ETF Fund of Fund - Direct Growth",
+        "shared_scope": null,
+        "document_title": "HDFC Silver ETF FoF Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+        "publication_date": "2026-11-30",
+        "effective_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "section_heading_path": "Scheme facts",
+        "page_number": null,
+        "chunk_sequence": 1,
+        "content_checksum": "2433abc19e241c1234d55bbad666702411088d7974c8e411bc64230d7329229e",
+        "index_version": "59e1e2d62ba97ad3"
+      }
+    },
+    {
+      "text": "Expense Ratio: 0.94% (as of 2026-11-30)\nExit Load: Exit load of 1% if redeemed within 1 year.\nMinimum Sip: \u20b9100\nLock In Period: No lock-in duration reported\nRiskometer: Very High\nBenchmark Index: Nifty 500 Multicap 50:25:25 Total Return Index",
+      "embedding_text": "Scheme: HDFC Multi-Cap Fund - Direct Growth\nDocument: HDFC Multi Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio | Type: html\nSection: Scheme facts | Effective/published: 2026-11-30\nContent: Expense Ratio: 0.94% (as of 2026-11-30)\nExit Load: Exit load of 1% if redeemed within 1 year.\nMinimum Sip: \u20b9100\nLock In Period: No lock-in duration reported\nRiskometer: Very High\nBenchmark Index: Nifty 500 Multicap 50:25:25 Total Return Index",
+      "metadata": {
+        "chunk_id": "6209fa6d9995b10ad7aa2efe7a5b74ca2c7aaac2e3ced2ae11601cec6e46b7b9",
+        "document_id": "faec8fc63cf66ada80ae9c0dca183d0f",
+        "scheme_id": "hdfc-multi-cap-direct-growth",
+        "canonical_scheme_name": "HDFC Multi-Cap Fund - Direct Growth",
+        "shared_scope": null,
+        "document_title": "HDFC Multi Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+        "document_type": "html",
+        "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+        "publication_date": "2026-11-30",
+        "effective_date": "2026-11-30",
+        "extraction_date": "2026-12-02",
+        "section_heading_path": "Scheme facts",
+        "page_number": null,
+        "chunk_sequence": 1,
+        "content_checksum": "1976d1adbf7f73b28f4f0ba311e2678116b86b70f2f3a88ef53da7407d7add0f",
+        "index_version": "59e1e2d62ba97ad3"
+      }
+    }
+  ]
+}

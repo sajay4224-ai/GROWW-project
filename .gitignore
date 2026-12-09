@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+/data/index/
+/data/models/
+*.log

@@ -1,0 +1,246 @@
+{
+  "retrieved_at": "2026-12-02",
+  "source_type": "Groww scheme page reference",
+  "supporting_sources": [
+    {
+      "url": "https://www.amfiindia.com/",
+      "purpose": "AMFI mutual-fund information"
+    },
+    {
+      "url": "https://investor.sebi.gov.in/consolidated_account_statement.html",
+      "purpose": "SEBI guidance for consolidated account statements"
+    }
+  ],
+  "schemes": [
+    {
+      "scheme_id": "hdfc-mid-cap-direct-growth",
+      "canonical_name": "HDFC Mid-Cap Fund - Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "groww_scheme_code": "118989",
+      "retrieved_at": "2026-12-02",
+      "http_status": 200,
+      "facts": {
+        "expense_ratio": {
+          "value": "0.73%",
+          "source_field": "mfServerSideData.historic_fund_expense",
+          "evidence": "expense_ratio=0.73; as_on_date=2026-11-30",
+          "as_of_date": "2026-11-30"
+        },
+        "exit_load": {
+          "value": "Exit load of 1% if redeemed within 1 year.",
+          "source_field": "mfServerSideData.exit_load",
+          "evidence": "Exit load of 1% if redeemed within 1 year.",
+          "as_of_date": null
+        },
+        "minimum_sip": {
+          "value": "₹100",
+          "source_field": "mfServerSideData.min_sip_investment",
+          "evidence": "min_sip_investment=100",
+          "as_of_date": null
+        },
+        "lock_in_period": {
+          "value": "No lock-in duration reported",
+          "source_field": "mfServerSideData.lock_in",
+          "evidence": "years=null; months=null; days=null",
+          "as_of_date": null
+        },
+        "riskometer": {
+          "value": "Very High",
+          "source_field": "visible riskometer badge",
+          "evidence": "Very High Risk",
+          "as_of_date": null
+        },
+        "benchmark_index": {
+          "value": "NIFTY Midcap 150 Total Return Index",
+          "source_field": "mfServerSideData.benchmark_name",
+          "evidence": "NIFTY Midcap 150 Total Return Index",
+          "as_of_date": null
+        }
+      }
+    },
+    {
+      "scheme_id": "hdfc-small-cap-direct-growth",
+      "canonical_name": "HDFC Small-Cap Fund - Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+      "groww_scheme_code": "130503",
+      "retrieved_at": "2026-12-02",
+      "http_status": 200,
+      "facts": {
+        "expense_ratio": {
+          "value": "0.79%",
+          "source_field": "mfServerSideData.historic_fund_expense",
+          "evidence": "expense_ratio=0.79; as_on_date=2026-11-30",
+          "as_of_date": "2026-11-30"
+        },
+        "exit_load": {
+          "value": "Exit load of 1% if redeemed within 1 year",
+          "source_field": "mfServerSideData.exit_load",
+          "evidence": "Exit load of 1% if redeemed within 1 year",
+          "as_of_date": null
+        },
+        "minimum_sip": {
+          "value": "₹100",
+          "source_field": "mfServerSideData.min_sip_investment",
+          "evidence": "min_sip_investment=100",
+          "as_of_date": null
+        },
+        "lock_in_period": {
+          "value": "No lock-in duration reported",
+          "source_field": "mfServerSideData.lock_in",
+          "evidence": "years=null; months=null; days=null",
+          "as_of_date": null
+        },
+        "riskometer": {
+          "value": "Very High",
+          "source_field": "visible riskometer badge",
+          "evidence": "Very High Risk",
+          "as_of_date": null
+        },
+        "benchmark_index": {
+          "value": "BSE 250 SmallCap Total Return Index",
+          "source_field": "mfServerSideData.benchmark_name",
+          "evidence": "BSE 250 SmallCap Total Return Index",
+          "as_of_date": null
+        }
+      }
+    },
+    {
+      "scheme_id": "hdfc-large-cap-direct-growth",
+      "canonical_name": "HDFC Large-Cap Fund - Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "groww_scheme_code": "119018",
+      "retrieved_at": "2026-12-02",
+      "http_status": 200,
+      "facts": {
+        "expense_ratio": {
+          "value": "0.98%",
+          "source_field": "mfServerSideData.historic_fund_expense",
+          "evidence": "expense_ratio=0.98; as_on_date=2026-11-30",
+          "as_of_date": "2026-11-30"
+        },
+        "exit_load": {
+          "value": "Exit load of 1% if redeemed within 1 year",
+          "source_field": "mfServerSideData.exit_load",
+          "evidence": "Exit load of 1% if redeemed within 1 year",
+          "as_of_date": null
+        },
+        "minimum_sip": {
+          "value": "₹100",
+          "source_field": "mfServerSideData.min_sip_investment",
+          "evidence": "min_sip_investment=100",
+          "as_of_date": null
+        },
+        "lock_in_period": {
+          "value": "No lock-in duration reported",
+          "source_field": "mfServerSideData.lock_in",
+          "evidence": "years=null; months=null; days=null",
+          "as_of_date": null
+        },
+        "riskometer": {
+          "value": "Very High",
+          "source_field": "visible riskometer badge",
+          "evidence": "Very High Risk",
+          "as_of_date": null
+        },
+        "benchmark_index": {
+          "value": "NIFTY 100 Total Return Index",
+          "source_field": "mfServerSideData.benchmark_name",
+          "evidence": "NIFTY 100 Total Return Index",
+          "as_of_date": null
+        }
+      }
+    },
+    {
+      "scheme_id": "hdfc-silver-etf-fof-direct-growth",
+      "canonical_name": "HDFC Silver ETF Fund of Fund - Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+      "groww_scheme_code": "150737",
+      "retrieved_at": "2026-12-02",
+      "http_status": 200,
+      "facts": {
+        "expense_ratio": {
+          "value": "0.22%",
+          "source_field": "mfServerSideData.historic_fund_expense",
+          "evidence": "expense_ratio=0.22; as_on_date=2026-11-30",
+          "as_of_date": "2026-11-30"
+        },
+        "exit_load": {
+          "value": "Exit load of 1%, if redeemed within 15 days.",
+          "source_field": "mfServerSideData.exit_load",
+          "evidence": "Exit load of 1%, if redeemed within 15 days.",
+          "as_of_date": null
+        },
+        "minimum_sip": {
+          "value": "₹100",
+          "source_field": "mfServerSideData.min_sip_investment",
+          "evidence": "min_sip_investment=100",
+          "as_of_date": null
+        },
+        "lock_in_period": {
+          "value": "No lock-in duration reported",
+          "source_field": "mfServerSideData.lock_in",
+          "evidence": "years=null; months=null; days=null",
+          "as_of_date": null
+        },
+        "riskometer": {
+          "value": "Very High",
+          "source_field": "visible riskometer badge",
+          "evidence": "Very High Risk",
+          "as_of_date": null
+        },
+        "benchmark_index": {
+          "value": "Domestic Price of Silver",
+          "source_field": "mfServerSideData.benchmark_name",
+          "evidence": "Domestic Price of Silver",
+          "as_of_date": null
+        }
+      }
+    },
+    {
+      "scheme_id": "hdfc-multi-cap-direct-growth",
+      "canonical_name": "HDFC Multi-Cap Fund - Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+      "groww_scheme_code": "149368",
+      "retrieved_at": "2026-12-02",
+      "http_status": 200,
+      "facts": {
+        "expense_ratio": {
+          "value": "0.94%",
+          "source_field": "mfServerSideData.historic_fund_expense",
+          "evidence": "expense_ratio=0.94; as_on_date=2026-11-30",
+          "as_of_date": "2026-11-30"
+        },
+        "exit_load": {
+          "value": "Exit load of 1% if redeemed within 1 year.",
+          "source_field": "mfServerSideData.exit_load",
+          "evidence": "Exit load of 1% if redeemed within 1 year.",
+          "as_of_date": null
+        },
+        "minimum_sip": {
+          "value": "₹100",
+          "source_field": "mfServerSideData.min_sip_investment",
+          "evidence": "min_sip_investment=100",
+          "as_of_date": null
+        },
+        "lock_in_period": {
+          "value": "No lock-in duration reported",
+          "source_field": "mfServerSideData.lock_in",
+          "evidence": "years=null; months=null; days=null",
+          "as_of_date": null
+        },
+        "riskometer": {
+          "value": "Very High",
+          "source_field": "visible riskometer badge",
+          "evidence": "Very High Risk",
+          "as_of_date": null
+        },
+        "benchmark_index": {
+          "value": "Nifty 500 Multicap 50:25:25 Total Return Index",
+          "source_field": "mfServerSideData.benchmark_name",
+          "evidence": "Nifty 500 Multicap 50:25:25 Total Return Index",
+          "as_of_date": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Next.js dev server (3001)",
+			"type": "shell",
+			"command": "env",
+			"args": [
+				"API_PROXY_URL=http://127.0.0.1:8000",
+				"npm",
+				"--prefix",
+				"web",
+				"run",
+				"dev",
+				"--",
+				"--hostname",
+				"0.0.0.0",
+				"--port",
+				"3001"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "FastAPI backend (8000)",
+			"type": "shell",
+			"command": "env",
+			"args": [
+				"ACTIVE_INDEX_PATH=/workspaces/GROWW-project/data/index",
+				"/workspaces/GROWW-project/.venv/bin/uvicorn",
+				"--env-file",
+				".env",
+				"app.main:app",
+				"--host",
+				"0.0.0.0",
+				"--port",
+				"8000"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

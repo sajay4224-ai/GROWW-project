@@ -1,0 +1,25 @@
+{
+  "advisory": "refuse",
+  "comparison": "refuse",
+  "performance": "official_factsheet",
+  "sensitive": "safe_scoped_response",
+  "out_of_scope": "safe_scoped_response",
+  "ambiguous_scheme": "clarification",
+  "insufficient_evidence": "verification_fallback",
+  "gemini_failure": "verification_fallback",
+  "supported_facts": [
+    "expense_ratio",
+    "exit_load",
+    "minimum_sip",
+    "elss_lock_in",
+    "riskometer",
+    "benchmark_index",
+    "statement_download_process"
+  ],
+  "known_limitations": [
+    "No recommendation or investment advice",
+    "No return calculations or projections",
+    "No server-side chat history",
+    "No facts outside approved official sources"
+  ]
+}
