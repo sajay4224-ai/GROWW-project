@@ -18,9 +18,12 @@ RUN python scripts/fetch_embedding_model.py \
 COPY app ./app
 COPY data ./data
 
-RUN mkdir -p /app/data/index /data/index && \
-    python -m scripts.refresh_corpus && \
-    chown -R app:app /app/data /data
+ENV EMBEDDING_MODEL_DIR=/opt/models/all-MiniLM-L6-v2 \
+    INDEX_DIR=/data/index
+
+RUN mkdir -p /data/index /app/data/index && \
+    python -c "from app.config import get_settings; from app.rag.refresh import refresh_corpus_index; s = get_settings(); refresh_corpus_index(s.index_dir)" && \
+    chown -R app:app /data /app/data
 
 USER app
 EXPOSE 8000
