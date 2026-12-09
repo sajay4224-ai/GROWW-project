@@ -21,7 +21,6 @@ COPY data ./data
 RUN mkdir -p /data/index && chown -R app:app /data
 
 USER app
-VOLUME ["/data"]
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
