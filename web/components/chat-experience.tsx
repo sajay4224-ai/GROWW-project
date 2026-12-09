@@ -154,7 +154,7 @@ function answerText(answer: string): string {
 }
 
 function modeLabel(mode: ChatMode | undefined): string | undefined {
-  if (mode === "refusal") return "Advice is out of scope";
+  if (mode === "refusal") return "Out of scope";
   if (mode === "performance") return "Performance information";
   if (mode === "fallback") return "Could not verify this fact";
   if (mode === "clarification") return "A quick clarification";
@@ -331,7 +331,7 @@ export function ChatExperience() {
                 messages: [
                   ...item.messages,
                   newMessage("assistant", result.answer, {
-                    sourceUrl: result.source_url,
+                    sourceUrl: result.source_url ?? undefined,
                     lastUpdated: result.last_updated,
                     mode: result.mode,
                   }),
@@ -583,19 +583,22 @@ export function ChatExperience() {
                           ? answerText(message.content)
                           : message.content}
                       </div>
-                      {message.role === "assistant" && message.sourceUrl && (
+                      {message.role === "assistant" &&
+                        (message.sourceUrl || message.lastUpdated) && (
                         <div className="answer-meta">
-                          <a
-                            className="source-link"
-                            href={message.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <span className="source-icon" aria-hidden="true">
-                              ↗
-                            </span>
-                            View official source
-                          </a>
+                          {message.sourceUrl && (
+                            <a
+                              className="source-link"
+                              href={message.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <span className="source-icon" aria-hidden="true">
+                                ↗
+                              </span>
+                              View official source
+                            </a>
+                          )}
                           {message.lastUpdated && (
                             <span className="updated-badge">
                               <span className="updated-dot" aria-hidden="true" />

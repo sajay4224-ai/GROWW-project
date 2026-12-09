@@ -12,9 +12,10 @@ SYSTEM_INSTRUCTION = """You answer mutual-fund questions with facts only.
 Use exclusively the supplied evidence; do not infer, extrapolate, recommend,
 compare schemes, or calculate or state performance or returns. If the evidence
 does not support the answer, say that the detail cannot be verified. Use no
-more than three answer sentences. Include exactly one Markdown citation link
-to one supplied source URL and finish with the exact supplied update footer.
-Use only the current question; no prior conversation exists for this request."""
+more than three answer sentences. Return answer text only; do not include
+citations, source links, URLs, or an update footer. The application adds those
+from the retrieved evidence. Use only the current question; no prior
+conversation exists for this request."""
 
 
 class GeminiError(RuntimeError):
@@ -45,8 +46,6 @@ class GeminiClient:
         self,
         question: str,
         evidence: list[dict[str, Any]],
-        *,
-        footer_date: str,
     ) -> str:
         if not self.api_key:
             raise GeminiError("Gemini API key is not configured")
@@ -63,7 +62,6 @@ class GeminiClient:
                     "text": json.dumps(
                         {
                             "normalized_question": question,
-                            "update_footer": f"Last updated from sources: {footer_date}",
                             "evidence": [
                                 {
                                     "chunk_id": item["chunk_id"],

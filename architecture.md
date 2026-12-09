@@ -2,7 +2,7 @@
 
 ## 1. Goal
 
-Build a facts-only mutual fund FAQ assistant for five HDFC Direct-Growth schemes. The system must answer only from curated, source-backed documents, return at most three sentences, include exactly one citation, include an update date, and refuse advisory or comparison questions.
+Build a facts-only mutual fund FAQ assistant for five HDFC Direct-Growth schemes. Source-backed answers must use curated documents, return at most three sentences, include exactly one citation and an update date, and refuse advisory or comparison questions. Out-of-topic refusals are link-free.
 
 The product has three main components:
 
@@ -14,7 +14,7 @@ The product has three main components:
 
 - The current pre-chunk source policy allowlists only the five configured Groww scheme pages for scheme-specific attributes; AMFI and SEBI remain supporting sources for investor and regulatory information.
 - HDFC AMC URLs remain preferred where accessible, but are not fetched from datacenter environments returning HTTP 403. Groww data is third-party and must not be represented as official HDFC AMC facts.
-- Every answer must be traceable to one source document and one source URL.
+- Every factual answer must be traceable to one source document and one source URL.
 - The generator must not infer facts that are absent from retrieved chunks.
 - Performance numbers are not calculated or compared; performance questions redirect to the official HDFC factsheet.
 - Do not collect or persist PAN/Aadhaar, account numbers, OTPs, email addresses, or phone numbers.
@@ -114,7 +114,8 @@ flowchart TD
 
   Classify -->|"Advisory or comparison"| Refuse["Return policy refusal<br/>with one educational citation and update footer"]
   Classify -->|"Performance"| Factsheet["Return official scheme factsheet link;<br/>do not calculate or compare returns"]
-  Classify -->|"Sensitive or out of scope"| SafeRoute["Return safe, scoped response<br/>without retaining sensitive text"]
+  Classify -->|"Sensitive"| SafeRoute["Return safe, scoped response<br/>without retaining sensitive text"]
+  Classify -->|"Out of topic"| LinklessRefusal["Return scoped refusal<br/>with no citation or URL"]
   Classify -->|"Factual or educational"| Scheme["Normalize aliases and identify scheme"]
 
   Scheme --> Ambiguous{"Scheme reference ambiguous?"}
@@ -131,12 +132,14 @@ flowchart TD
   Prompt --> Gemini["Call Gemini with bounded timeout and output"]
   Gemini --> ModelOK{"Generation succeeded?"}
   ModelOK -->|"No"| Fallback
-  ModelOK -->|"Yes"| Validate["Validate grounding, refusal language,<br/>sentence limit, citation, and exact footer"]
+  ModelOK -->|"Yes"| Assemble["Attach one citation from retrieved evidence<br/>and the update footer"]
+  Assemble --> Validate["Validate grounding, refusal language,<br/>sentence limit, citation, and exact footer"]
   Validate --> Valid{"Response passes all checks?"}
   Valid -->|"No"| Fallback
   Valid -->|"Yes"| Answer["Return grounded answer and source metadata"]
 
   Refuse --> Return["Return response to UI"]
+  LinklessRefusal --> Return
   Factsheet --> Return
   SafeRoute --> Return
   Clarify --> Return
@@ -453,6 +456,8 @@ A refusal should:
 
 Advisory requests must not receive investment rankings, fund recommendations, or relative judgments.
 
+Out-of-topic requests are refused before retrieval and generation. These refusals contain the required update footer but no citation or URL, because no Groww scheme page is relevant to the question.
+
 Performance requests must return the official HDFC factsheet or scheme factsheet link rather than a comparison or calculated return.
 
 ## 12. Response Validation
@@ -460,13 +465,13 @@ Performance requests must return the official HDFC factsheet or scheme factsheet
 Before returning text:
 
 - Reject a response with more than three sentences, excluding the footer.
-- Require exactly one HTTP source citation.
+- Require exactly one HTTPS source citation on linked responses; allow no citation only for out-of-topic refusals.
 - Reject citations whose domain is not allowlisted.
 - Reject unsupported comparative or recommendation language.
 - Reject advisories, guarantees, and return projections.
 - Require the exact update footer.
 - Normalize `Unknown` or unavailable values to “not available”, never to zero or a guessed estimate.
-- Preserve the source link and update date in the structured response object as well as the text.
+- Preserve the source link, when present, and update date in the structured response object as well as the text.
 
 Recommended prohibited phrase patterns include “you should”, “I recommend”, “best fund”, “guaranteed”, “I predict”, “buy”, “sell”, and “outperform”.
 

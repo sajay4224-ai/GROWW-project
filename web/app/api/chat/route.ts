@@ -14,6 +14,7 @@ const CHAT_MODES = new Set<ChatMode>([
   "performance",
 ]);
 const CITATION_PATTERN = /\[[^\]]+\]\((https:\/\/[^)\s]+)\)/g;
+const URL_PATTERN = /https?:\/\/[^\s)]+/gi;
 
 function errorResponse(message: string, status: number) {
   return NextResponse.json({ detail: message }, { status });
@@ -103,20 +104,33 @@ export async function POST(request: Request) {
     result.answer.trim().length === 0 ||
     typeof result.mode !== "string" ||
     !CHAT_MODES.has(result.mode as ChatMode) ||
-    !isAllowedSourceUrl(result.source_url) ||
     typeof result.last_updated !== "string" ||
     !/^\d{4}-\d{2}-\d{2}$/.test(result.last_updated)
   ) {
     return errorResponse("Chat service returned an invalid response.", 502);
   }
 
+  const sourceUrl = result.source_url;
+  const hasAllowedSource =
+    typeof sourceUrl === "string" && isAllowedSourceUrl(sourceUrl);
+  const isLinklessRefusal = result.mode === "refusal" && sourceUrl === null;
+  if (!hasAllowedSource && !isLinklessRefusal) {
+    return errorResponse("Chat service returned an invalid response.", 502);
+  }
+
   const citations = [...result.answer.matchAll(CITATION_PATTERN)];
+  const answerUrls = [...result.answer.matchAll(URL_PATTERN)];
+  const hasValidCitation =
+    hasAllowedSource &&
+    citations.length === 1 &&
+    citations[0][1] === sourceUrl &&
+    answerUrls.length === 1 &&
+    answerUrls[0][0] === sourceUrl;
+  const hasNoLinkRefusal =
+    isLinklessRefusal && citations.length === 0 && answerUrls.length === 0;
   if (
-    citations.length !== 1 ||
-    citations[0][1] !== result.source_url ||
-    !result.answer.includes(
-      `Last updated from sources: ${result.last_updated}`,
-    )
+    (!hasValidCitation && !hasNoLinkRefusal) ||
+    !result.answer.includes(`Last updated from sources: ${result.last_updated}`)
   ) {
     return errorResponse("Chat service returned an invalid response.", 502);
   }

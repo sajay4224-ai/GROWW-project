@@ -9,7 +9,7 @@ export type ChatResponse = {
   thread_id: string;
   answer: string;
   mode: ChatMode;
-  source_url: string;
+  source_url: string | null;
   last_updated: string;
 };
 

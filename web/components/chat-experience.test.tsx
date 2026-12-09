@@ -36,7 +36,8 @@ function jsonResponse(body: unknown): Response {
 }
 
 function chatResponse(threadId: string, answer: string) {
-  const sourceUrl = "https://groww.in/mutual-funds/hdfc-test";
+  const sourceUrl =
+    "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth";
   const lastUpdated = "2026-12-01";
   return {
     thread_id: threadId,
@@ -47,7 +48,18 @@ function chatResponse(threadId: string, answer: string) {
   };
 }
 
-describe("ChatExperience thread isolation", () => {
+function linklessRefusalResponse(threadId: string) {
+  const lastUpdated = "2026-12-09";
+  return {
+    thread_id: threadId,
+    answer: `I can only help with supported HDFC mutual-fund facts.\n\nLast updated from sources: ${lastUpdated}`,
+    mode: "refusal",
+    source_url: null,
+    last_updated: lastUpdated,
+  };
+}
+
+describe("ChatExperience", () => {
   const pendingRequests: Array<{
     body: ChatRequest;
     response: Deferred<Response>;
@@ -103,6 +115,37 @@ describe("ChatExperience thread isolation", () => {
         name: /^How a fund question becomes a cited answer/,
       }),
     ).toBeTruthy();
+  });
+
+  it("renders out-of-topic refusals without a source link and keeps the update date", async () => {
+    render(<ChatExperience />);
+
+    const questionInput = screen.getByRole("textbox", {
+      name: "Ask a mutual fund question",
+    });
+    fireEvent.change(questionInput, {
+      target: { value: "Explain quantum physics" },
+    });
+    fireEvent.submit(questionInput.closest("form")!);
+
+    await waitFor(() => expect(pendingRequests).toHaveLength(1));
+    const request = pendingRequests[0];
+    await act(async () => {
+      request.response.resolve(
+        jsonResponse(linklessRefusalResponse(request.body.thread_id)),
+      );
+      await request.response.promise;
+    });
+
+    expect(
+      await screen.findByText(
+        "I can only help with supported HDFC mutual-fund facts.",
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole("link", { name: /View official source/ }),
+    ).toBeNull();
+    expect(screen.getByText(/Last updated from sources:/)).toBeTruthy();
   });
 
   it("keeps out-of-order replies and loading state in their originating threads", async () => {

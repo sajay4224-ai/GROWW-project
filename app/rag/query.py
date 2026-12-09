@@ -29,7 +29,9 @@ class QueryAnalysis:
 
 _COMPARISON_PATTERN = re.compile(
     r"\b(?:compare|comparison|versus|vs\.?|better than|worse than|"
-    r"which one is better|difference between)\b",
+    r"which one is better|which .+?\s+is\s+(?:better|worse)|"
+    r"difference between|"
+    r"(?:highest|lowest|best|most)\s+(?:historical\s+)?returns?)\b",
     re.IGNORECASE,
 )
 _ADVISORY_PATTERN = re.compile(
@@ -114,6 +116,12 @@ def analyze_question(
         or _PERSONAL_DATA_PATTERN.search(question)
     ):
         query_type = QueryType.SENSITIVE
+    elif (
+        not _MUTUAL_FUND_TOPIC_PATTERN.search(normalized)
+        and scheme_id is None
+        and not ambiguous
+    ):
+        query_type = QueryType.OUT_OF_SCOPE
     elif _COMPARISON_PATTERN.search(normalized):
         query_type = QueryType.COMPARISON
     elif _ADVISORY_PATTERN.search(normalized):
@@ -122,8 +130,6 @@ def analyze_question(
         query_type = QueryType.PERFORMANCE
     elif _EDUCATIONAL_PATTERN.search(normalized):
         query_type = QueryType.EDUCATIONAL
-    elif not _MUTUAL_FUND_TOPIC_PATTERN.search(normalized) and scheme_id is None:
-        query_type = QueryType.OUT_OF_SCOPE
     else:
         query_type = QueryType.FACTUAL
 

@@ -11,31 +11,128 @@ permissions:
 jobs:
   refresh:
     name: Refresh HDFC scheme index
+    if: github.event_name == 'workflow_dispatch' || vars.CORPUS_REFRESH_SCHEDULE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
-      - name: Call the protected Railway refresh endpoint
+      - name: Validate workflow configuration
         env:
           REFRESH_URL: ${{ secrets.RAILWAY_CORPUS_REFRESH_URL }}
           REFRESH_SECRET: ${{ secrets.CORPUS_REFRESH_SECRET }}
+          STALE_SOURCE_ALERT_THRESHOLD: ${{ vars.STALE_SOURCE_ALERT_THRESHOLD || '1' }}
         run: |
+          set -euo pipefail
+
           if [ -z "$REFRESH_URL" ] || [ -z "$REFRESH_SECRET" ]; then
             echo "Missing RAILWAY_CORPUS_REFRESH_URL or CORPUS_REFRESH_SECRET" >&2
             exit 1
           fi
 
+          case "$REFRESH_URL" in
+            https://*/internal/corpus/refresh) ;;
+            *)
+              echo "RAILWAY_CORPUS_REFRESH_URL must be an HTTPS refresh endpoint" >&2
+              exit 1
+              ;;
+          esac
+
+          if [[ ! "$STALE_SOURCE_ALERT_THRESHOLD" =~ ^[1-9][0-9]*$ ]]; then
+            echo "STALE_SOURCE_ALERT_THRESHOLD must be a positive integer" >&2
+            exit 1
+          fi
+
+      - name: Refresh corpus and check stale-source health
+        env:
+          REFRESH_URL: ${{ secrets.RAILWAY_CORPUS_REFRESH_URL }}
+          REFRESH_SECRET: ${{ secrets.CORPUS_REFRESH_SECRET }}
+          STALE_SOURCE_ALERT_THRESHOLD: ${{ vars.STALE_SOURCE_ALERT_THRESHOLD || '1' }}
+        run: |
+          set -euo pipefail
+
           response_file="$(mktemp)"
-          status="$(
-            curl --fail-with-body --silent --show-error \
+          health_file="$(mktemp)"
+          trap 'rm -f "$response_file" "$health_file"' EXIT
+
+          if ! refresh_http_status="$(
+            curl --silent --show-error \
               --retry 3 --retry-delay 10 --retry-all-errors \
               --max-time 300 \
               -H "Authorization: Bearer ${REFRESH_SECRET}" \
               -H "Content-Type: application/json" \
               -X POST "${REFRESH_URL}" \
-              -o "${response_file}" \
+              -o "$response_file" \
               -w "%{http_code}"
-          )"
+          )"; then
+            echo "Corpus refresh request failed (HTTP ${refresh_http_status:-unknown})" >&2
+            cat "$response_file" >&2
+            exit 1
+          fi
 
-          echo "HTTP status: ${status}"
-          cat "${response_file}"
+          echo "Refresh HTTP status: ${refresh_http_status}"
+          if [ "$refresh_http_status" -lt 200 ] || [ "$refresh_http_status" -ge 300 ]; then
+            cat "$response_file" >&2
+            exit 1
+          fi
+
+          if ! jq -e '
+            .status == "ok" and
+            (.index_version | type == "string" and length > 0)
+          ' "$response_file" >/dev/null; then
+            echo "Refresh endpoint returned an unsuccessful or invalid result" >&2
+            jq '{status, message}' "$response_file" >&2 || cat "$response_file" >&2
+            exit 1
+          fi
+
+          jq '{
+            status,
+            documents_checked,
+            documents_changed,
+            chunks_indexed,
+            index_version,
+            stale_or_failed_sources,
+            message
+          }' "$response_file"
+
+          health_url="${REFRESH_URL%/internal/corpus/refresh}/health/corpus"
+          if ! health_http_status="$(
+            curl --silent --show-error \
+              --retry 3 --retry-delay 10 --retry-all-errors \
+              --max-time 30 \
+              "$health_url" \
+              -o "$health_file" \
+              -w "%{http_code}"
+          )"; then
+            echo "Corpus health request failed (HTTP ${health_http_status:-unknown})" >&2
+            cat "$health_file" >&2
+            exit 1
+          fi
+
+          echo "Corpus health HTTP status: ${health_http_status}"
+          if [ "$health_http_status" -lt 200 ] || [ "$health_http_status" -ge 300 ]; then
+            cat "$health_file" >&2
+            exit 1
+          fi
+
+          if ! jq -e --arg index_version "$(jq -r '.index_version' "$response_file")" '
+            .status == "ready" and
+            (.active_index_version | type == "string" and length > 0) and
+            (.last_refresh_time | type == "string") and
+            (.stale_or_failed_source_count | type == "number" and floor == .) and
+            .active_index_version == $index_version
+          ' "$health_file" >/dev/null; then
+            echo "Corpus health response is unavailable or invalid" >&2
+            jq '{status, active_index_version, last_refresh_time, stale_or_failed_source_count}' "$health_file" >&2 || cat "$health_file" >&2
+            exit 1
+          fi
+
+          last_refresh_time="$(jq -r '.last_refresh_time' "$health_file")"
+          stale_source_count="$(jq -r '.stale_or_failed_source_count' "$health_file")"
+          echo "Corpus last refreshed: ${last_refresh_time}"
+          echo "Stale or failed source count: ${stale_source_count}"
+
+          if [ "$stale_source_count" -ge "$STALE_SOURCE_ALERT_THRESHOLD" ]; then
+            echo "::error title=Stale corpus sources::${stale_source_count} stale or failed sources reached alert threshold ${STALE_SOURCE_ALERT_THRESHOLD}"
+            jq -r '.stale_or_failed_sources[]? // empty' "$response_file" >&2
+            exit 1
+          fi

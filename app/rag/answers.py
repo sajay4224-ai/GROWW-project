@@ -187,6 +187,27 @@ def _linked(text: str, label: str, source_url: str) -> str:
     return f"{text} [{label}]({source_url})."
 
 
+def _format_generated_response(
+    generated_body: str,
+    source_url: str,
+    footer_date: date,
+) -> str:
+    answer_body = _CITATION_PATTERN.sub("", generated_body).strip()
+    if not answer_body:
+        raise ResponseValidationError("generated answer body is empty")
+
+    punctuation = answer_body[-1] if answer_body[-1] in ".!?" else ""
+    if punctuation:
+        answer_body = answer_body[:-1].rstrip()
+    answer_body = (
+        f"{answer_body} [Retrieved source]({source_url}){punctuation}"
+    )
+    return (
+        f"{answer_body}\n\n"
+        f"Last updated from sources: {footer_date.isoformat()}"
+    )
+
+
 def _safe_response(
     *,
     thread_id: UUID,
@@ -204,6 +225,17 @@ def _safe_response(
         source_url=source_url,
         footer_date=footer_date or date.today(),
         allowlist=allowlist,
+    )
+
+
+def _linkless_refusal(thread_id: UUID, text: str) -> ChatResponse:
+    updated = date.today()
+    return ChatResponse(
+        thread_id=thread_id,
+        answer=f"{text}\n\nLast updated from sources: {updated.isoformat()}",
+        mode=ChatMode.REFUSAL,
+        source_url=None,
+        last_updated=updated,
     )
 
 
@@ -258,6 +290,11 @@ def _static_route(
         "factsheet_url",
         "https://www.hdfcfund.com/mutual-funds/factsheets",
     )
+    if analysis.query_type == QueryType.OUT_OF_SCOPE:
+        return _linkless_refusal(
+            thread_id,
+            "I can only help with factual information about the supported HDFC mutual-fund schemes.",
+        )
     if analysis.query_type == QueryType.SENSITIVE:
         return _safe_response(
             thread_id=thread_id,
@@ -270,7 +307,6 @@ def _static_route(
     if analysis.query_type in {
         QueryType.ADVISORY,
         QueryType.COMPARISON,
-        QueryType.OUT_OF_SCOPE,
     }:
         return _safe_response(
             thread_id=thread_id,
@@ -367,14 +403,19 @@ def answer_question(
 
     footer_date = _date_for(retrieval)
     try:
-        generated = GeminiClient(
+        generated_body = GeminiClient(
             api_key=settings.gemini_api_key,
             model=settings.gemini_model,
             base_url=settings.gemini_base_url,
         ).generate(
             analysis.normalized_question,
             retrieval.chunks,
-            footer_date=footer_date.isoformat(),
+        )
+        citation_url = retrieval.chunks[0]["metadata"]["source_url"]
+        generated = _format_generated_response(
+            generated_body,
+            citation_url,
+            footer_date,
         )
         evidence_text = "\n".join(
             " ".join(
@@ -389,13 +430,9 @@ def answer_question(
             )
             for chunk in retrieval.chunks
         )
-        citation_urls = [
-            chunk["metadata"]["source_url"]
-            for chunk in retrieval.chunks
-        ]
         citation_url = validate_answer(
             generated,
-            citation_urls=citation_urls,
+            citation_urls=[citation_url],
             allowlist=allowlist,
             footer_date=footer_date.isoformat(),
             evidence_text=evidence_text,
@@ -409,10 +446,13 @@ def answer_question(
             last_updated=footer_date,
         )
     except (GeminiError, ResponseValidationError, ValueError) as exc:
-        logger.warning(json.dumps({
+        event = {
             "event": "chat_generation_fallback",
             "reason": type(exc).__name__,
-        }))
+        }
+        if isinstance(exc, ResponseValidationError):
+            event["validation_rule"] = str(exc)
+        logger.warning(json.dumps(event))
         return _fallback_response(
             thread_id,
             scheme_source,

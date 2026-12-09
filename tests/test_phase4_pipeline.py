@@ -97,9 +97,13 @@ def test_query_analysis_normalizes_aliases_and_routes_ambiguous_names():
     ("question", "expected"),
     [
         ("Should I invest in this fund?", QueryType.ADVISORY),
-        ("What are the historical returns?", QueryType.PERFORMANCE),
+        ("What are the historical returns?", QueryType.OUT_OF_SCOPE),
         ("My PAN is ABCDE1234F", QueryType.SENSITIVE),
+        ("Compare cats and dogs", QueryType.OUT_OF_SCOPE),
+        ("Should I buy cryptocurrency?", QueryType.OUT_OF_SCOPE),
+        ("What are bitcoin returns?", QueryType.OUT_OF_SCOPE),
         ("What is the weather today?", QueryType.OUT_OF_SCOPE),
+        ("Explain quantum physics", QueryType.OUT_OF_SCOPE),
         ("What is a mutual fund?", QueryType.EDUCATIONAL),
         (
             "How do I download my consolidated account statement?",
@@ -297,7 +301,6 @@ def test_gemini_request_contains_only_current_question_and_evidence():
     result = client.generate(
         "hdfc mid cap expense ratio",
         [source],
-        footer_date="2026-12-01",
     )
 
     user_text = captured["payload"]["contents"][0]["parts"][0]["text"]
@@ -308,6 +311,8 @@ def test_gemini_request_contains_only_current_question_and_evidence():
     assert captured["headers"]["x-goog-api-key"] == "test-key"
     assert "normalized_question" in user_text
     assert "Expense Ratio: 0.73%." in user_text
+    assert "update_footer" not in user_text
+    assert "do not include" in captured["payload"]["systemInstruction"]["parts"][0]["text"]
     assert "thread_id" not in user_text
     assert "prior" not in user_text.casefold()
 
@@ -319,6 +324,10 @@ def test_gemini_request_contains_only_current_question_and_evidence():
         ("Should I invest in HDFC mid cap?", ChatMode.REFUSAL),
         ("What are the returns for HDFC mid cap?", ChatMode.PERFORMANCE),
         ("My PAN is ABCDE1234F", ChatMode.REFUSAL),
+        ("Compare cats and dogs", ChatMode.REFUSAL),
+        ("Should I buy cryptocurrency?", ChatMode.REFUSAL),
+        ("What are bitcoin returns?", ChatMode.REFUSAL),
+        ("Explain quantum physics", ChatMode.REFUSAL),
         ("What is the expense ratio?", ChatMode.CLARIFICATION),
         ("HDFC mid cap", ChatMode.CLARIFICATION),
     ],
@@ -339,7 +348,17 @@ def test_policy_routes_terminate_without_retrieval(
     )
     assert response.mode == expected_mode
     assert "Last updated from sources:" in response.answer
-    assert response.source_url.startswith("https://")
+    if question in {
+        "Compare cats and dogs",
+        "Should I buy cryptocurrency?",
+        "What are bitcoin returns?",
+        "Explain quantum physics",
+    }:
+        assert response.source_url is None
+        assert "https://" not in response.answer
+    else:
+        assert response.source_url is not None
+        assert response.source_url.startswith("https://")
     assert "ABCDE1234F" not in response.answer
 
 
@@ -375,11 +394,10 @@ def test_grounded_answer_returns_validated_generated_response(monkeypatch):
         def __init__(self, **_kwargs):
             pass
 
-        def generate(self, _question, _evidence, *, footer_date):
+        def generate(self, _question, _evidence):
             return (
                 "The expense ratio is 0.73%. "
-                f"[Scheme facts]({MID_CAP['groww_discovery_url']}).\n\n"
-                f"Last updated from sources: {footer_date}"
+                "[Official factsheet](https://www.hdfcfund.com/mutual-funds/factsheets)"
             )
 
     monkeypatch.setattr(answers, "IndexStore", ReadyIndex)
@@ -406,6 +424,9 @@ def test_grounded_answer_returns_validated_generated_response(monkeypatch):
     assert response.thread_id == thread_id
     assert response.source_url == MID_CAP["groww_discovery_url"]
     assert "0.73%" in response.answer
+    assert response.answer.count(MID_CAP["groww_discovery_url"]) == 1
+    assert "hdfcfund.com/mutual-funds/factsheets" not in response.answer
+    assert "Last updated from sources: 2026-12-01" in response.answer
 
 
 def test_gemini_failure_uses_verification_fallback(monkeypatch):

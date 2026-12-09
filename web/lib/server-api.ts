@@ -1,3 +1,5 @@
+import { schemes } from "@/lib/schemes";
+
 const LOCAL_API_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 function isAllowedApiOrigin(url: URL): boolean {
@@ -33,6 +35,9 @@ const SOURCE_ROOTS = [
   "sebi.gov.in",
   "groww.in",
 ];
+const GROWW_SCHEME_URLS = new Set<string>(
+  schemes.map((scheme) => scheme.sourceUrl),
+);
 
 export function isAllowedSourceUrl(value: unknown): value is string {
   if (typeof value !== "string") {
@@ -41,14 +46,22 @@ export function isAllowedSourceUrl(value: unknown): value is string {
 
   try {
     const url = new URL(value);
-    return (
-      url.protocol === "https:" &&
-      !url.username &&
-      !url.password &&
-      SOURCE_ROOTS.some(
+    if (
+      url.protocol !== "https:" ||
+      url.username ||
+      url.password ||
+      !SOURCE_ROOTS.some(
         (root) => url.hostname === root || url.hostname.endsWith(`.${root}`),
       )
-    );
+    ) {
+      return false;
+    }
+
+    if (url.hostname === "groww.in" || url.hostname.endsWith(".groww.in")) {
+      return GROWW_SCHEME_URLS.has(value.replace(/\/$/, ""));
+    }
+
+    return true;
   } catch {
     return false;
   }

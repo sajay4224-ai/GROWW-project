@@ -9,8 +9,7 @@ RUN addgroup --system app && adduser --system --ingroup app app
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY scripts/fetch_embedding_model.py ./scripts/fetch_embedding_model.py
 RUN python scripts/fetch_embedding_model.py \
@@ -22,6 +21,7 @@ COPY data ./data
 RUN mkdir -p /data/index && chown -R app:app /data
 
 USER app
+VOLUME ["/data"]
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

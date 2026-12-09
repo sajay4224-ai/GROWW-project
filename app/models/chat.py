@@ -25,6 +25,6 @@ class ChatResponse(BaseModel):
     thread_id: UUID
     answer: str
     mode: ChatMode
-    source_url: str
+    source_url: str | None
     last_updated: date
 
