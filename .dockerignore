@@ -9,7 +9,6 @@ __pycache__
 .env.*
 !.env.example
 data/models
-data/index
 web
 node_modules
 tests
