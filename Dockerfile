@@ -18,9 +18,9 @@ RUN python scripts/fetch_embedding_model.py \
 COPY app ./app
 COPY data ./data
 
-RUN mkdir -p /data/index && \
-    python -m scripts.refresh_corpus --offline-only || true && \
-    chown -R app:app /data
+RUN mkdir -p /app/data/index /data/index && \
+    python -m scripts.refresh_corpus && \
+    chown -R app:app /app/data /data
 
 USER app
 EXPOSE 8000
