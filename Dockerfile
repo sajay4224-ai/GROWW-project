@@ -11,22 +11,21 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY scripts/fetch_embedding_model.py ./scripts/fetch_embedding_model.py
+COPY scripts ./scripts
 RUN python scripts/fetch_embedding_model.py \
-      --output-dir /opt/models/all-MiniLM-L6-v2
+    --output-dir /opt/models/all-MiniLM-L6-v2
 
 COPY app ./app
 COPY data ./data
 
-RUN mkdir -p /data/index && chown -R app:app /data
+RUN mkdir -p /data/index && \
+    python -m scripts.refresh_corpus --offline-only || true && \
+    chown -R app:app /data
 
 USER app
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"]
-
+   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0', timeout=3).read()"]
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
-COPY app/ ./app/
-COPY scripts/ ./scripts/
-COPY data/ ./data/
+
