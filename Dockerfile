@@ -22,7 +22,8 @@ ENV EMBEDDING_MODEL_DIR=/opt/models/all-MiniLM-L6-v2 \
     INDEX_DIR=/data/index
 
 RUN mkdir -p /data/index /app/data/index && \
-    python -c "from app.config import get_settings; from app.rag.refresh import refresh_corpus_index; s = get_settings(); refresh_corpus_index(s.index_dir)" && \
+    python -c 'from app.rag.refresh import refresh_corpus_index; refresh_corpus_index("/data/index")' && \
+    cp -r /data/index/. /app/data/index/ && \
     chown -R app:app /data /app/data
 
 USER app
