@@ -1,7 +1,12 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { exampleQuestions, schemes } from "@/lib/schemes";
+import {
+  exampleQuestions,
+  quickFacts,
+  questionForFact,
+  schemes,
+} from "@/lib/schemes";
 import type {
   ChatMode,
   ChatResponse,
@@ -154,11 +159,42 @@ function answerText(answer: string): string {
 }
 
 function modeLabel(mode: ChatMode | undefined): string | undefined {
-  if (mode === "refusal") return "Out of scope";
+  if (mode === "refusal") return "Facts-only scope";
   if (mode === "performance") return "Performance information";
   if (mode === "fallback") return "Could not verify this fact";
   if (mode === "clarification") return "A quick clarification";
   return undefined;
+}
+
+function answerMetrics(answer: string): string[] {
+  const text = answerText(answer);
+  const matches = text.match(
+    /₹\s?[\d,]+(?:\.\d+)?|(?:INR|Rs\.?)\s?[\d,]+(?:\.\d+)?|\d+(?:\.\d+)?\s?%|\d+(?:\.\d+)?\s?(?:years?|months?|days?)|\bNifty\s+\d+\b/gi,
+  );
+  return [...new Set(matches?.map((metric) => metric.trim()) ?? [])];
+}
+
+function schemeForQuestion(question: string, fallback: (typeof schemes)[number]) {
+  const normalizedQuestion = question.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return (
+    schemes.find((scheme) => {
+      const normalizedName = scheme.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+      const normalizedLabel = scheme.label
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+      return (
+        normalizedQuestion.includes(normalizedName) ||
+        normalizedQuestion.includes(normalizedLabel)
+      );
+    }) ?? fallback
+  );
+}
+
+function schemeSelectorLabel(scheme: (typeof schemes)[number]): string {
+  if (scheme.label === "Silver ETF FoF") return "HDFC Silver ETF FoF";
+  return `HDFC ${scheme.label.replace("-", " ")}`;
 }
 
 function newMessage(
@@ -178,6 +214,11 @@ export function ChatExperience() {
   const [threads, setThreads] = useState<Thread[]>([]);
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
+  const [selectedScheme, setSelectedScheme] =
+    useState<(typeof schemes)[number]>(schemes[0]);
+  const [copyStatus, setCopyStatus] = useState<
+    Record<string, "copied" | "failed">
+  >({});
   const [loadingThreadIds, setLoadingThreadIds] = useState<Set<string>>(
     new Set(),
   );
@@ -376,6 +417,15 @@ export function ChatExperience() {
     void submitQuestion(draft);
   }
 
+  async function copyAnswer(message: Message) {
+    try {
+      await navigator.clipboard.writeText(message.content);
+      setCopyStatus((current) => ({ ...current, [message.id]: "copied" }));
+    } catch {
+      setCopyStatus((current) => ({ ...current, [message.id]: "failed" }));
+    }
+  }
+
   const staleSources = corpusHealth?.stale_or_failed_source_count ?? 0;
   const showStaleNotice =
     corpusUnavailable ||
@@ -452,6 +502,37 @@ export function ChatExperience() {
 
       <section className="main-panel">
         <header className="topbar">
+          <div className="topbar-identity">
+            <div className="topbar-heading">
+              <h2 className="topbar-title">HDFC Fund Facts</h2>
+              <p className="topbar-subtitle">
+                Clear answers, grounded in official scheme sources.
+              </p>
+            </div>
+            <svg
+              className="header-sparkline"
+              viewBox="0 0 200 36"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <linearGradient id="header-sparkline-gradient" x1="0" x2="1">
+                  <stop offset="0" stopColor="#8066dc" />
+                  <stop offset=".34" stopColor="#d675a7" />
+                  <stop offset=".68" stopColor="#56aa82" />
+                  <stop offset="1" stopColor="#538fd0" />
+                </linearGradient>
+              </defs>
+              <path
+                className="header-wave header-wave-track"
+                d="M1 18 H18 L23 18 28 8 33 29 39 3 45 18 H66 L71 18 76 8 81 29 87 3 93 18 H114 L119 18 124 8 129 29 135 3 141 18 H162 L167 18 172 8 177 29 183 3 189 18 H199"
+              />
+              <path
+                className="header-wave header-wave-run"
+                d="M1 18 H18 L23 18 28 8 33 29 39 3 45 18 H66 L71 18 76 8 81 29 87 3 93 18 H114 L119 18 124 8 129 29 135 3 141 18 H162 L167 18 172 8 177 29 183 3 189 18 H199"
+              />
+            </svg>
+          </div>
           <div className="mobile-brand">
             <span className="brand-mark" aria-hidden="true">
               <BrandGlyph />
@@ -515,33 +596,6 @@ export function ChatExperience() {
                 <AnswerPathIllustration />
               </div>
 
-              <div className="quick-prompts">
-                <div className="section-label">
-                  <span>🌿 EXPLORE A SCHEME</span>
-                  <span className="section-rule" />
-                </div>
-                <div className="scheme-chips">
-                  {schemes.map((scheme) => (
-                    <button
-                      className="scheme-chip"
-                      key={scheme.name}
-                      disabled={isActiveThreadBusy}
-                      onClick={() =>
-                        void submitQuestion(
-                          `What is the expense ratio of ${scheme.name}?`,
-                        )
-                      }
-                    >
-                      <span className="chip-dot" aria-hidden="true" />
-                      {scheme.label}
-                      <span className="chip-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               <div className="examples">
                 <div className="section-label">
                   <span>💡 OR TRY A QUESTION</span>
@@ -562,8 +616,18 @@ export function ChatExperience() {
             </section>
           ) : (
             <section className="messages" aria-label="Conversation messages">
-              {activeThread.messages.map((message) => {
+              {activeThread.messages.map((message, index) => {
                 const heading = modeLabel(message.mode);
+                const metrics =
+                  message.role === "assistant" && message.mode === "answer"
+                    ? answerMetrics(message.content)
+                    : [];
+                const precedingQuestion =
+                  activeThread.messages[index - 1]?.content ?? "";
+                const followupScheme = schemeForQuestion(
+                  precedingQuestion,
+                  selectedScheme,
+                );
                 const messageClass =
                   message.role === "user"
                     ? "message user-message"
@@ -584,29 +648,99 @@ export function ChatExperience() {
                           : message.content}
                       </div>
                       {message.role === "assistant" &&
-                        (message.sourceUrl || message.lastUpdated) && (
-                        <div className="answer-meta">
-                          {message.sourceUrl && (
-                            <a
-                              className="source-link"
-                              href={message.sourceUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              <span className="source-icon" aria-hidden="true">
-                                ↗
+                        metrics.length > 0 && (
+                          <div className="key-metrics" aria-label="Key metrics">
+                            {metrics.map((metric) => (
+                              <span className="metric-pill" key={metric}>
+                                {metric}
                               </span>
-                              View official source
-                            </a>
-                          )}
-                          {message.lastUpdated && (
-                            <span className="updated-badge">
-                              <span className="updated-dot" aria-hidden="true" />
-                              Last updated from sources:{" "}
-                              {formatUpdatedDate(message.lastUpdated)}
+                            ))}
+                          </div>
+                        )}
+                      {message.role === "assistant" &&
+                        (message.mode === "refusal" ||
+                          message.mode === "performance") && (
+                          <div className="factual-followups">
+                            <span className="followups-label">
+                              Try a factual question instead
                             </span>
-                          )}
-                        </div>
+                            <div className="followup-chips">
+                              {quickFacts.map((fact) => {
+                                return (
+                                  <button
+                                    className="followup-chip"
+                                    key={fact}
+                                    type="button"
+                                    aria-label={`Ask about ${fact}`}
+                                    disabled={isActiveThreadBusy}
+                                    onClick={() =>
+                                      void submitQuestion(
+                                        questionForFact(followupScheme.name, fact),
+                                      )
+                                    }
+                                  >
+                                    {fact}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      {message.role === "assistant" &&
+                        (message.sourceUrl || message.lastUpdated) && (
+                          <div className="answer-meta">
+                            {message.sourceUrl && (
+                              <a
+                                className="source-link"
+                                href={message.sourceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <span
+                                  className="source-icon"
+                                  aria-hidden="true"
+                                >
+                                  ↗
+                                </span>
+                                View official source
+                              </a>
+                            )}
+                            {message.lastUpdated && (
+                              <span className="updated-badge">
+                                <span
+                                  className="updated-dot"
+                                  aria-hidden="true"
+                                />
+                                Last updated from sources:{" "}
+                                {formatUpdatedDate(message.lastUpdated)}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      {message.role === "assistant" && (
+                        <button
+                          className="copy-answer-button"
+                          type="button"
+                          onClick={() => void copyAnswer(message)}
+                          aria-label={
+                            copyStatus[message.id] === "copied"
+                              ? "Answer copied"
+                              : copyStatus[message.id] === "failed"
+                                ? "Copy failed"
+                                : "Copy answer"
+                          }
+                        >
+                          <span aria-hidden="true">
+                            {copyStatus[message.id] === "copied"
+                              ? "✓"
+                              : "▢"}
+                          </span>
+                          {copyStatus[message.id] === "copied"
+                            ? "Copied"
+                            : copyStatus[message.id] === "failed"
+                              ? "Copy failed"
+                              : "Copy answer"}
+                        </button>
                       )}
                     </div>
                   </article>
@@ -619,12 +753,14 @@ export function ChatExperience() {
                     ✨
                   </span>
                   <div className="loading-card">
-                    <span className="loading-dots" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
+                    <div className="loading-skeleton" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <span className="loading-label">
+                      Checking curated sources…
                     </span>
-                    <span>Checking curated sources…</span>
                   </div>
                 </div>
               )}
@@ -651,6 +787,45 @@ export function ChatExperience() {
         </div>
 
         <footer className="composer-wrap">
+          <div className="quick-fact-picker" aria-label="Quick fact questions">
+            <div className="scheme-selector">
+              <span className="picker-label">SCHEME</span>
+              <div className="scheme-selector-options">
+                {schemes.map((scheme) => (
+                  <button
+                    className={`scheme-option${selectedScheme.name === scheme.name ? " is-selected" : ""}`}
+                    key={scheme.name}
+                    type="button"
+                    aria-pressed={selectedScheme.name === scheme.name}
+                    disabled={isActiveThreadBusy}
+                    onClick={() => setSelectedScheme(scheme)}
+                  >
+                    {schemeSelectorLabel(scheme)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="fact-selector">
+              <span className="picker-label">QUICK FACTS</span>
+              <div className="fact-selector-options">
+                {quickFacts.map((fact) => (
+                  <button
+                    className="fact-option"
+                    key={fact}
+                    type="button"
+                    disabled={isActiveThreadBusy}
+                    onClick={() =>
+                      void submitQuestion(
+                        questionForFact(selectedScheme.name, fact),
+                      )
+                    }
+                  >
+                    {fact}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
           <form className="composer" onSubmit={handleSubmit}>
             <label className="visually-hidden" htmlFor="question">
               Ask a mutual fund question

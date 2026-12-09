@@ -103,8 +103,12 @@ describe("ChatExperience", () => {
   });
 
   it("introduces the fact-checking assistant and its source-backed answer flow", () => {
-    render(<ChatExperience />);
+    const { container } = render(<ChatExperience />);
 
+    expect(container.querySelectorAll(".header-wave-run")).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", { name: "HDFC Fund Facts", level: 2 }),
+    ).toBeTruthy();
     expect(
       screen.getByRole("heading", {
         name: /Know the facts\.Ask with confidence\./,
@@ -146,6 +150,87 @@ describe("ChatExperience", () => {
       screen.queryByRole("link", { name: /View official source/ }),
     ).toBeNull();
     expect(screen.getByText(/Last updated from sources:/)).toBeTruthy();
+  });
+
+  it("submits a quick fact for the selected scheme and shows a loading skeleton", async () => {
+    render(<ChatExperience />);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "HDFC Silver ETF FoF" }),
+    );
+    expect(
+      screen
+        .getByRole("button", { name: "HDFC Silver ETF FoF" })
+        .getAttribute("aria-pressed"),
+    ).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Benchmark" }));
+
+    await waitFor(() => expect(pendingRequests).toHaveLength(1));
+    expect(pendingRequests[0].body.question).toBe(
+      "What is the benchmark for HDFC Silver ETF Fund of Fund - Direct Growth?",
+    );
+    expect(await screen.findByText("Checking curated sources…")).toBeTruthy();
+  });
+
+  it("shows one source citation, highlights answer metrics, and copies the original answer", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    render(<ChatExperience />);
+    fireEvent.click(screen.getByRole("button", { name: "Expense Ratio" }));
+
+    await waitFor(() => expect(pendingRequests).toHaveLength(1));
+    const request = pendingRequests[0];
+    const response = chatResponse(
+      request.body.thread_id,
+      "Expense ratio is 0.79% and minimum SIP is ₹100.",
+    );
+    await act(async () => {
+      request.response.resolve(jsonResponse(response));
+      await request.response.promise;
+    });
+
+    expect(await screen.findByText("0.79%")).toBeTruthy();
+    expect(screen.getByText("₹100")).toBeTruthy();
+    expect(
+      screen.getAllByRole("link", { name: "View official source" }),
+    ).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Copy answer" }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(response.answer));
+    expect(
+      await screen.findByRole("button", { name: "Answer copied" }),
+    ).toBeTruthy();
+    expect(screen.getByText("Copied")).toBeTruthy();
+  });
+
+  it("offers a factual follow-up for a refusal using the mentioned scheme", async () => {
+    render(<ChatExperience />);
+    const question =
+      "Should I invest in HDFC Small-Cap Fund?";
+    const questionInput = screen.getByRole("textbox", {
+      name: "Ask a mutual fund question",
+    });
+    fireEvent.change(questionInput, { target: { value: question } });
+    fireEvent.submit(questionInput.closest("form")!);
+
+    await waitFor(() => expect(pendingRequests).toHaveLength(1));
+    const firstRequest = pendingRequests[0];
+    await act(async () => {
+      firstRequest.response.resolve(
+        jsonResponse(linklessRefusalResponse(firstRequest.body.thread_id)),
+      );
+      await firstRequest.response.promise;
+    });
+
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Ask about Exit Load" }),
+    );
+    await waitFor(() => expect(pendingRequests).toHaveLength(2));
+    expect(pendingRequests[1].body.question).toBe(
+      "What is the exit load for HDFC Small-Cap Fund - Direct Growth?",
+    );
   });
 
   it("keeps out-of-order replies and loading state in their originating threads", async () => {
