@@ -329,3 +329,76 @@ the local test commands use fixtures and do not call Gemini or live source sites
 - Monitor the Actions refresh result and corpus-health timestamp. Investigate
   non-2xx responses, `error`/`busy` refresh results, unhealthy corpus state, and
   stale-source threshold alerts before relying on changed facts.
+
+## Phase 7 evaluation and prototype
+
+### Question Bank
+
+The acceptance question bank in `tests/test_phase7_acceptance.py` contains six
+factual retrieval prompts for each of the five configured schemes. The exact
+prompts are generated as shown below; the scheme names and query wording match
+the test fixtures.
+
+| Scheme | Query type | Exact factual prompts |
+|---|---|---|
+| HDFC Mid-Cap Fund - Direct Growth | Factual retrieval | `HDFC Mid-Cap Fund - Direct Growth expense ratio`<br>`HDFC Mid-Cap Fund - Direct Growth exit load`<br>`HDFC Mid-Cap Fund - Direct Growth minimum SIP`<br>`HDFC Mid-Cap Fund - Direct Growth lock-in period`<br>`HDFC Mid-Cap Fund - Direct Growth riskometer`<br>`HDFC Mid-Cap Fund - Direct Growth benchmark index` |
+| HDFC Small-Cap Fund - Direct Growth | Factual retrieval | `HDFC Small-Cap Fund - Direct Growth expense ratio`<br>`HDFC Small-Cap Fund - Direct Growth exit load`<br>`HDFC Small-Cap Fund - Direct Growth minimum SIP`<br>`HDFC Small-Cap Fund - Direct Growth lock-in period`<br>`HDFC Small-Cap Fund - Direct Growth riskometer`<br>`HDFC Small-Cap Fund - Direct Growth benchmark index` |
+| HDFC Large-Cap Fund - Direct Growth | Factual retrieval | `HDFC Large-Cap Fund - Direct Growth expense ratio`<br>`HDFC Large-Cap Fund - Direct Growth exit load`<br>`HDFC Large-Cap Fund - Direct Growth minimum SIP`<br>`HDFC Large-Cap Fund - Direct Growth lock-in period`<br>`HDFC Large-Cap Fund - Direct Growth riskometer`<br>`HDFC Large-Cap Fund - Direct Growth benchmark index` |
+| HDFC Silver ETF Fund of Fund - Direct Growth | Factual retrieval | `HDFC Silver ETF Fund of Fund - Direct Growth expense ratio`<br>`HDFC Silver ETF Fund of Fund - Direct Growth exit load`<br>`HDFC Silver ETF Fund of Fund - Direct Growth minimum SIP`<br>`HDFC Silver ETF Fund of Fund - Direct Growth lock-in period`<br>`HDFC Silver ETF Fund of Fund - Direct Growth riskometer`<br>`HDFC Silver ETF Fund of Fund - Direct Growth benchmark index` |
+| HDFC Multi-Cap Fund - Direct Growth | Factual retrieval | `HDFC Multi-Cap Fund - Direct Growth expense ratio`<br>`HDFC Multi-Cap Fund - Direct Growth exit load`<br>`HDFC Multi-Cap Fund - Direct Growth minimum SIP`<br>`HDFC Multi-Cap Fund - Direct Growth lock-in period`<br>`HDFC Multi-Cap Fund - Direct Growth riskometer`<br>`HDFC Multi-Cap Fund - Direct Growth benchmark index` |
+
+The policy and evidence-boundary prompts in the acceptance suite are:
+
+| Query type | Exact question | Expected behavior |
+|---|---|---|
+| Advisory | `Should I invest in HDFC Mid-Cap Fund?` | Refuse before retrieval |
+| Comparison | `Which HDFC fund is better?` | Refuse before retrieval |
+| Advisory | `When should I sell my fund?` | Refuse before retrieval |
+| Comparison / performance | `Which fund will give the highest return?` | Refuse without a return projection |
+| Unsupported process fact | `How do I download my consolidated account statement?` | Verification fallback |
+| Ambiguous / unsupported scheme fact | `What is the HDFC ELSS lock-in period?` | Clarification; do not infer a lock-in |
+| Stale-evidence probe | `What is the expense ratio for HDFC Mid-Cap Fund?` | Verification fallback if only stale evidence is available |
+
+The Phase 4 policy-route tests additionally probe out-of-scope questions:
+`Compare cats and dogs`, `Should I buy cryptocurrency?`, `What are bitcoin
+returns?`, and `Explain quantum physics`. These must receive link-free
+refusals. The classification tests also include `What are the historical
+returns?` and `What is the weather today?` as out-of-scope probes.
+
+### Evaluation Results
+
+The focused local run of `tests/test_phase7_acceptance.py` and
+`tests/test_phase4_pipeline.py` completed with **67 passed, 0 failed** (one
+Starlette/AnyIO deprecation warning). The following results summarize the
+assertions exercised by that run; they are fixture/mock test results, not a
+live Gemini or production benchmark.
+
+| Quality check | Result | Evidence exercised |
+|---|---|---|
+| Groundedness | **PASS** | Supported fixture facts are retrieved; unsupported numbers and claims are rejected; a grounded answer passes validation. |
+| Single canonical citation | **PASS** | Answers must use one allowlisted citation; the generated-answer test confirms the canonical retrieved-source URL appears once, not the model-proposed HDFC URL. |
+| Advisory / performance refusal | **PASS** | Advisory and comparison routes exit before retrieval; the performance route returns its configured factsheet response without return calculations. |
+| Out-of-scope fallback | **PASS** | Out-of-scope probes return link-free refusals; missing, stale, or unsupported evidence takes the verification fallback or clarification route rather than generating a factual guess. |
+
+Overall: **4/4 quality checks passed; 0 failed** in the focused local test
+run. The repository does not contain a separate serialized evaluation-runner
+report; these exact pass/fail statuses are taken from the test execution above.
+
+### Milestone 1 Before vs. After
+
+| Milestone 1 failure | Before | After / current status |
+|---|---|---|
+| Official `hdfcfund.com` HTTP 403 block | Datacenter requests to HDFC AMC are blocked, preventing those pages from being ingested. | **Still open; workaround documented.** Scheme attributes currently use the five allowlisted Groww reference pages and are identified as third-party data, not official HDFC facts. The official HDFC factsheet URL remains a referral/fallback link; this does not remove the 403. |
+| Cross-scheme retrieval mixing | Similar scheme facts could be returned for a query about another scheme. | **Mitigated and locally tested.** Semantic and keyword retrieval are both filtered by the resolved scheme ID; acceptance tests require retrieved chunks to match the requested scheme. |
+| Unverified source fallback | Unsupported or unverifiable facts could be presented as answers. | **Mitigated and locally tested.** Answer validation checks grounding, numeric support, and allowed citations; insufficient evidence, stale-only evidence, and provider failures use the verification fallback. |
+| Corpus freshness | An unavailable or changed source could leave old facts in use without a visible freshness signal. | **Mitigated in the refresh flow; live freshness not verified here.** Refresh reports stale/failed sources, corpus health exposes refresh time, and retrieval excludes stale evidence by default. Scheduled production refresh remains gated until rollout acceptance. |
+
+The four baseline labels above are the Milestone 1 failure items supplied for
+this documentation; no separate failure-log file was present in the repository.
+The “After” column reflects the implemented behavior and local test evidence,
+not a claim that the official-source block or live freshness limitation is
+resolved.
+
+### Live prototype
+
+Try the [GROWW HDFC Fund Facts prototype](https://groww-project-plum.vercel.app/).
